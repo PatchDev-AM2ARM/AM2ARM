@@ -58,7 +58,7 @@ for (var i = 0; i < listSize; i++) {
 /// Widescreen space
 
 if (widescreen) {
-    widescreen_space = 106;
+    widescreen_space = thor_wide_space;
 } else {
     widescreen_space = 0;
     //view_enabled[1] = false;

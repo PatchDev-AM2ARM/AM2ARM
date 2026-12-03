@@ -23,15 +23,41 @@ def display_session(environment):
     env['WAYLAND_DISPLAY'] = env.get('WAYLAND_DISPLAY') or 'wayland-0'
     return env
 
+def is_rg_dds():
+    for name in ('/sys/class/anbernic_misc/model', '/proc/device-tree/model'):
+        try:
+            model = Path(name).read_bytes().lower().strip(b' \n\0')
+        except OSError:
+            continue
+        if model.replace(b' ', b'').replace(b'-', b'').replace(b'_', b'') in (b'rgdds', b'anbernicrgdds'):
+            return True
+    return False
+
+
 def prepare_display_config(config, edition, single_panel):
     if config.exists():
         return
-    if edition == 'standard' and single_panel:
+    if edition == 'dual-screen' and is_rg_dds():
+        config.write_text('[Screen]\nFullscreen=0\nScale=3\nWidescreen=1\nNano=0\n'
+                          '[DualScreen]\nDeviceProfile=4\n')
+    elif edition == 'standard' and single_panel:
         # The game selects the aspect and scale once its real drawable exists.
         config.write_text('[Screen]\nNano=0\n')
     else:
         config.write_text('[Screen]\nFullscreen=0\nScale=2\nWidescreen=0\nAspectRatio=0\nNano=0\n'
                           '[DualScreen]\nDeviceProfile=1\nSwapScreens=0\n')
+
+
+def uses_dds_panels(config, edition):
+    if edition != 'dual-screen':
+        return False
+    import configparser
+    saved = configparser.ConfigParser(interpolation=None, strict=False)
+    try:
+        saved.read(config)
+        return float(saved.get('DualScreen', 'DeviceProfile', fallback='-1').strip('"')) == 4
+    except (OSError, ValueError, configparser.Error):
+        return is_rg_dds()
 
 
 def firmware_audio(environment):
@@ -269,6 +295,10 @@ def run(settings):
                             LIBGL_ES='2', LIBGL_FPS='0', LIBGL_NOPSA='1',
                             LIBGL_EGL='/usr/lib/libEGL.so.1', LIBGL_GLES='/usr/lib/libGLESv2.so.2',
                             AM2R_TOUCH_ON_GAMEPLAY='1')
+            if uses_dds_panels(options/'config.ini', settings['edition']):
+                game_env['AM2ARM_DDS_PANELS'] = '1'
+                # Both DDS panels have touch. Use the map window's own events.
+                game_env.pop('AM2R_TOUCH_ON_GAMEPLAY', None)
             # The native runner otherwise searches its legacy assets/game.unx
             # layout. Select the bundled data explicitly, including spaced paths.
             game = start([str(ROOT / 'data/runner'), '-game', str(ROOT / 'data/game.unx')],

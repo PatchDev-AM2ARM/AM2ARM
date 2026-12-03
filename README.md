@@ -1,28 +1,26 @@
 # AM2ARM
 
-Rebuild AM2R for **ARM64 Android or Linux** from your own original Windows
-**AM2R 1.1 ZIP**. Standard plays on one screen. Dual Screen puts gameplay above
-the interactive map on supported two-screen devices.
+**AM2ARM 1.6.4 includes Standard and Dual Screen for both ARM64 Android and Linux.**
+Choose either edition in your platform’s installer and supply your own original
+Windows **AM2R 1.1 ZIP**. Standard plays on one screen. Dual Screen puts gameplay
+above the interactive map on supported two-screen devices.
 
-AM2ARM is based on **AM2R Community Updates 1.5.5**. The title screen displays
-**V1.6.3** on Linux and **V1.6.2** on Android.
+AM2ARM is based on **AM2R Community Updates 1.5.5**.
 
 ## Downloads
 
 | Platform | Download |
 | --- | --- |
-| ARM64 Linux handhelds | [AM2ARM Launcher 1.6.3 · Beta 1 (ZIP)](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.3/AM2ARM-Launcher-1.6.3-beta.1-linux-arm64.zip) |
-| ARM64 Android | [AM2ARM Autopatcher 1.6.2 (APK)](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.2/AM2ARM-Autopatcher-1.6.2.apk) |
+| ARM64 Linux handhelds | [AM2ARM Launcher 1.6.4 (ZIP)](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.4/AM2ARM-Launcher-1.6.4-linux-arm64.zip) |
+| ARM64 Android | [AM2ARM Autopatcher 1.6.4 (APK)](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.4/AM2ARM-Autopatcher-1.6.4.apk) |
 
-Both downloads rebuild the selected edition locally from your own original Windows AM2R 1.1 ZIP. Linux setup works offline with physical buttons. The Dual Screen map uses touch. [Linux install instructions](#install-on-linux) · [Android install instructions](#install-on-android) · [All releases](https://github.com/PatchDev-AM2ARM/AM2ARM/releases)
+Both downloads rebuild the selected edition locally from your own original Windows AM2R 1.1 ZIP. Linux setup works offline with physical buttons. The Dual Screen map uses touch. [Linux instructions](#install-on-linux) · [Android instructions](#install-on-android) · [SHA-256 checksums](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.4/SHA256SUMS) · [All releases](https://github.com/PatchDev-AM2ARM/AM2ARM/releases)
 
-## What's new in the Linux launcher beta
+## What's new in 1.6.4
 
-- Open **AM2ARM** from the handheld menu to install, play or switch editions. Choose **Standard** or **Dual Screen** on first launch. Next time the last edition starts automatically. Hold **D-pad Up** while opening AM2ARM to switch.
-- Put your original ZIP in **AM2ARM/** on every supported firmware. The launcher opens a file picker if it needs help finding a valid copy.
-- Standard supports the BATLEXP G350 on dArkOS and the TrimUI Brick on muOS. Brick display support is included for offline setup.
+Dual Screen adds an **Anbernic RG DDS** profile on Android and ARM Linux. Choose **RG DDS** during setup or under **Options → Display → Device Profile**. Gameplay fills the 1200 × 720 upper screen in 5:3. The 960 × 720 lower screen shows the map, HUD and touch menus in 4:3. Display Options also offers 4:3 gameplay and **Swap Displays**. [Anbernic screen specifications](https://anbernic.com/products/rg-dds)
 
-The launcher installs the 1.6.3 game. See the [Linux prerelease notes](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/tag/v1.6.3).
+The RG DDS profile has been checked in emulation. Physical testing is pending. Standard 1.6.4 carries forward the existing single-screen gameplay. [Compatibility](#compatibility)
 
 ## Install on Android
 
@@ -100,16 +98,18 @@ On the **G350**, USB networking was verified with **ROCKNIX**.
 
 ### Updates and startup problems
 
-Back up your saves through **Options → Data**. Copy the new launcher into the same game library and merge its folders. Open **AM2ARM**. It reuses complete matching 1.6.3 installations in recognized locations. Hold **D-pad Up** during launch to select an edition again. New installations and the selected edition live in `AM2ARM-data/`. Keep that folder and your existing game and save folders when updating.
+Back up your saves through **Options → Data**. Copy the new launcher into the same game library and merge its folders. Keep your original ZIP on the card, open **AM2ARM** and select the edition you want to update. The launcher updates a recognized installation in its existing location. Hold **D-pad Up** during launch to select the other edition. New installations and the selected edition live in `AM2ARM-data/`. Keep that folder and your existing game and save folders when updating.
 
 For startup problems, include your handheld, firmware version, edition, and the last screen you saw. The launcher log on the game card is `am2arm-launcher/AM2ARM/logs/compatibility.txt`. Review it for personal paths before sharing. Keep your original game ZIP and saves private. [Report a problem](https://github.com/PatchDev-AM2ARM/AM2ARM/issues)
 
 ## Compatibility
 
-Beta 1 was checked on a physical G350 with dArkOS and a physical Brick with muOS. The checks covered discovery of the original ZIP, Standard installation, picture, sound, controls and direct relaunch. The other rows describe earlier launcher or game checks on the listed firmware.
+The RG DDS rows describe the 1.6.4 emulator checks. The physical-device rows record earlier game and launcher checks on the firmware shown.
 
 | Platform | Device / setup | Verified scope |
 | --- | --- | --- |
+| Android | RG DDS panel sizes, Android 16 emulator | 5:3 and 4:3 gameplay, room transitions, pause map, zoom, Display Options and touch after swapping screens |
+| Linux | RG DDS panel sizes, RG DS ROCKNIX firmware in QEMU | Native ARM64 Dual Screen startup and correct routing of both outputs through the beginning of the title sequence |
 | Android | AYN Thor | Standard and Dual Screen |
 | Android | AYANEO Pocket DS; Retroid Pocket Duo and Duo Lite | Community-tested Dual Screen |
 | Android | Original RG DS, stock Android / GammaOS | Dual Screen; demanding scenes can slow down |
@@ -216,11 +216,14 @@ The desktop game does not read these sync ZIPs; use portable backups with it.
 
 ## Development
 
-The repository contains the Standard and Dual Screen GameMaker projects for
-Android and Linux, the Android Autopatcher, the Linux launcher and patcher source, and the native Linux integration.
-Original media and signing material are omitted. Use your own original AM2R
-1.1 ZIP to restore the missing inputs locally. The development guide lists
-the matching restore files, toolchain and build steps. [Development guide](docs/README.md)
+The editable GameMaker projects live in this repository. Clone it or use **Code → Download ZIP**. To work on the exact 1.6.4 release, select the **v1.6.4** tag first.
+
+| Platform | Standard | Dual Screen |
+| --- | --- | --- |
+| Android | [Standard project](game/android/standard) | [Dual Screen project](game/android/dual-screen) |
+| ARM Linux | [Standard project](game/linux/standard) | [Dual Screen project](game/linux/dual-screen) |
+
+The [Autopatchers](autopatcher), [Linux launcher](launcher/linux) and [native Linux integration](native/linux) are in the same checkout. To open a game project with its original media, follow the restore steps using your own AM2R 1.1 ZIP. [Source, restoration and build guide](docs/README.md)
 
 ## Support and credits
 

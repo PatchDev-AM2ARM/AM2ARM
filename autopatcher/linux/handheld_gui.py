@@ -51,7 +51,7 @@ class HandheldWindow:
         self.canvas.pack(fill='both', expand=True)
         self.background = Backdrop(self.canvas, assets)
         self.labels = []
-        self.subtitle = self.text('AUTOPATCHER  1.6.3', 162, self.font)
+        self.subtitle = self.text('AUTOPATCHER  1.6.4', 162, self.font)
         self.standard = self.button('STANDARD', lambda: self.select_edition('standard'), 194)
         self.dual = self.button('DUAL SCREEN', lambda: self.select_edition('dual'), 228)
         self.help = self.text('', 266, self.font, '#bfbfbf')

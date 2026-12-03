@@ -59,7 +59,7 @@ public class AM2RThor extends ExtensionBase implements DisplayManager.DisplayLis
 
     public double Thor_Swap(double profile, double enabled) {
         deviceProfile = (int) profile;
-        boolean next = (profile == 1 || profile == 2) && enabled == 1;
+        boolean next = (profile == 1 || profile == 2 || profile == 4) && enabled == 1;
         if (screenSwap == next) return next ? 1 : 0;
         screenSwap = next;
         setSwapFrameReady(false);

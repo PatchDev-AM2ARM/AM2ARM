@@ -1,5 +1,5 @@
-AM2ARM Launcher for ARM64 Linux — Beta 1
-Game version 1.6.3
+AM2ARM Launcher for ARM64 Linux
+Standard and Dual Screen 1.6.4
 
 1. Extract the launcher ZIP on your computer. Open the AM2ARM folder
    beside this readme and put your own Windows AM2R 1.1 ZIP inside it.
@@ -49,8 +49,9 @@ The launcher includes the display files for the TrimUI Brick. The launcher
 ZIP and your own Windows AM2R 1.1 ZIP are enough for offline installation.
 If a display file is missing or damaged, extract the launcher ZIP again.
 
-New installs and your edition choice are in AM2ARM-data. A complete 1.6.3
-installation in a recognized location opens directly. Back up saves through
+New installs and your edition choice are in AM2ARM-data. A complete installation of the selected version opens directly.
+To update an earlier installation, keep the original AM2R 1.1 ZIP on the card
+and choose Install for the edition you play. Back up saves through
 Options > Data before changing versions. To exit, save, then hold Start +
 Select for one second. To report a problem, include your model, firmware
 and am2arm-launcher/AM2ARM/logs/compatibility.txt.

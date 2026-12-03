@@ -40,7 +40,7 @@ op[opNano].optext = get_text("GlobalOptions", global.nano_enabled ? "Enabled" : 
 
 // Widescreen
 if (global.widescreen_enabled) {
-    op[opWidescreen].optext = port_caption("Widescreen");
+    op[opWidescreen].optext = oControl.thor_profile == THOR_PROFILE_RG_DDS ? "5:3" : port_caption("Widescreen");
 } else {
     op[opWidescreen].optext = "4:3";
 }
@@ -109,9 +109,9 @@ op[opDeviceProfile].optext = oControl.thor_profiles[oControl.thor_profile].name;
 canEdit[opSwapScreens] = oControl.thor_enabled && thor_swap_supported(oControl.thor_profile);
 op[opSwapScreens].enabled = canEdit[opSwapScreens];
 op[opSwapScreens].label = port_caption(oControl.thor_profile == 2 ? "Dual Screen Add-on" : "Swap Screens");
-tip[opSwapScreens] = port_caption(oControl.thor_profile == 2 ? "Send gameplay to the USB screen and the map to this device." : "Swap the gameplay and map screens on RG DS.");
+tip[opSwapScreens] = port_caption(oControl.thor_profile == 2 ? "Send gameplay to the USB screen and the map to this device." : (oControl.thor_profile == THOR_PROFILE_RG_DDS ? "Gameplay above, map below." : "Swap the gameplay and map screens on RG DS."));
 op[opSwapScreens].optext = canEdit[opSwapScreens]
-    ? get_text("GlobalOptions", oControl.thor_swap_screens ? "Enabled" : "Disabled") : port_caption("RG DS / Retroid");
+    ? get_text("GlobalOptions", oControl.thor_swap_screens ? "Enabled" : "Disabled") : get_text("GlobalOptions", "Disabled");
 
 canEdit[opWidescreen] = !oControl.thor_aspect_locked;
 op[opWidescreen].enabled = canEdit[opWidescreen];

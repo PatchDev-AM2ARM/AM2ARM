@@ -2,7 +2,19 @@
 
 Open **AM2ARM** from the handheld menu to install or play Standard or Dual Screen. The launcher uses the original Windows AM2R 1.1 ZIP supplied by the player. Both editions are available from the same menu. The firmware determines which display outputs the game can use. [Player setup and firmware paths](../../README.md#install-on-linux)
 
-## Build the launcher ZIP
+## Build the 1.6.4 launcher
+
+Use the 1.6.3 Beta 1 launcher as the base. Generate a patch for each rebuilt 1.6.4 game with `autopatcher/linux/make_patch_data.py` and your own original Windows AM2R 1.1 ZIP. Place the two sets of patch files in `patch-bundle/standard/` and `patch-bundle/dual/`.
+
+Install SquashFS tools for `mksquashfs`. The builder regenerates the Brick's KNULLI runtime image from the same launcher files shipped on the card. From the repository root, run the following command with your local paths.
+
+```sh
+python3 launcher/linux/update_launcher.py path/to/AM2ARM-Launcher-1.6.3-beta.1-linux-arm64.zip path/to/patch-bundle AM2ARM-Launcher-1.6.4-linux-arm64.zip
+```
+
+The default dependency inventory matches the release binaries. For a different build, pass `--inventory path/to/inventory.tsv` with the corresponding runner and graphics library entries.
+
+## Rebuild the 1.6.3 Beta 1 base
 
 The build uses Python 3.11 or newer, Pillow, GNU binutils (`ar` and `readelf`) and SquashFS tools (`mksquashfs` and `unsquashfs`). Beta 1 artwork was generated with Pillow 13.0.0. A player supplies the original game ZIP on the handheld.
 

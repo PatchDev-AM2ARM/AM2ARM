@@ -12,7 +12,7 @@ body:
     id: version
     attributes:
       label: AM2ARM version and downloaded filename
-      placeholder: AM2ARM Launcher 1.6.3 Beta 1 or Android Autopatcher 1.6.2
+      placeholder: AM2ARM Launcher 1.6.4 or AM2ARM Autopatcher 1.6.4
     validations:
       required: true
   - type: dropdown

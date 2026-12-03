@@ -1,4 +1,4 @@
-# AM2ARM 1.6.3 Linux runtime
+# AM2ARM Linux runtime
 
 The launcher ships 167 ARM64 ELF files. The Standard edition patch carries 23 more and Dual Screen carries 24. These include the edition-specific game executables. The installer reconstructs the game with the player's original AM2R 1.1 Windows ZIP. The firmware supplies the physical display, audio and input drivers.
 

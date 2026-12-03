@@ -27,7 +27,7 @@ if ((direction == 0 || direction == 180) && oCharacter.y <= y + 8 && oCharacter.
         
         // Widescreen
         if (global.widescreen_enabled) {
-            oControl.widescreen_space = 106;
+            oControl.widescreen_space = oControl.thor_wide_space;
             var targetwidth;
             // Edge case rooms
             switch (targetroom) {

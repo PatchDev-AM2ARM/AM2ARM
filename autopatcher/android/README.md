@@ -1,6 +1,6 @@
 # AM2ARM Android Autopatcher source
 
-Android interface and reconstruction tools for AM2ARM 1.6.2, with Standard
+Android interface and reconstruction tools for AM2ARM 1.6.4, with Standard
 and Dual Screen payloads. Installation and supported-device information are
 in the [main repository README](https://github.com/PatchDev-AM2ARM/AM2ARM).
 The [development guide](https://github.com/PatchDev-AM2ARM/AM2ARM/tree/main/docs)

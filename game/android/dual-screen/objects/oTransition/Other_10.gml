@@ -8,11 +8,11 @@ if ((global.widescreen_enabled != oControl.widescreen) && (oControl.widescreen_s
     with (oControl) {
         widescreen = global.widescreen_enabled;
         if (widescreen) {
-            widescreen_space = 106;
+            widescreen_space = thor_wide_space;
         }
         if (global.opfullscreen == 0) {
             set_window_scale(window_get_height()/240);
-            window_set_position(window_get_x()+((53-(global.widescreen_enabled*106))*(window_get_height()/240)),window_get_y());
+            window_set_position(window_get_x()+((oControl.thor_wide_space * (0.5 - global.widescreen_enabled))*(window_get_height()/240)),window_get_y());
         }
     }
     oControl.widescreen_switch = false;

@@ -18,8 +18,8 @@ The snippet is the added port implementation; the runner source is not bundled.
 
 Android version metadata
 Apply prepare_game_metadata.py from the matching Autopatcher source to an isolated
-runtime copy. Both game packages use versionCode 1005017. The version names are
-1.6.2 for both Standard and Dual Screen. Preserve the numeric
+runtime copy. Both game packages use versionCode 1005019. The version names are
+1.6.4 for both Standard and Dual Screen. Preserve the numeric
 GameMaker version and game ID. Verify the final manifest before delivery.
 
 Android extensions

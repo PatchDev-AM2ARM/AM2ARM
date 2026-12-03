@@ -27,8 +27,8 @@ function thor_profile_load() {
 
 function thor_setup_hit(_x, _y) {
     if (_x < 36 || _x > 284) return -1;
-    var _top = thor_setup_stage == 1 ? 128 : 64;
-    var _count = thor_setup_stage == 1 ? 2 : 4;
+    var _top = thor_setup_stage == 1 ? 128 : 52;
+    var _count = thor_setup_stage == 1 ? 2 : array_length(thor_setup_order);
     for (var _i = 0; _i < _count; ++_i) {
         if (_y >= _top + 32 * _i && _y <= _top + 24 + 32 * _i) return _i;
     }
@@ -44,14 +44,14 @@ function thor_setup_step() {
     }
     if (thor_setup_stage == 1 && kMenu2 && kMenu2PushedSteps == 0) {
         thor_setup_stage = 0;
-        thor_setup_choice = 1;
+        thor_setup_choice = array_get_index(thor_setup_order, thor_profile);
         thor_setup_ready = false;
         thor_swap_screens = thor_setup_saved_swap;
         thor_profile_apply(0);
         return;
     }
     var _previous_choice = thor_setup_choice;
-    var _last = thor_setup_stage == 1 ? 1 : 3;
+    var _last = thor_setup_stage == 1 ? 1 : array_length(thor_setup_order) - 1;
     if (kUp && kUpPushedSteps == 0) thor_setup_choice = wrap(thor_setup_choice - 1, 0, _last);
     if (kDown && kDownPushedSteps == 0) thor_setup_choice = wrap(thor_setup_choice + 1, 0, _last);
     if (thor_setup_choice != _previous_choice) sfx_play(sndMenuMove);
@@ -83,7 +83,7 @@ function thor_setup_step() {
         return;
     }
     thor_profile_apply(thor_setup_order[thor_setup_choice]);
-    if (thor_profile == 1) {
+    if (thor_profile == 1 || thor_profile == THOR_PROFILE_RG_DDS) {
         thor_setup_stage = 1;
         thor_setup_choice = 0;
         thor_setup_ready = false;
@@ -97,7 +97,7 @@ function thor_setup_finish() {
     if (thor_profile == 1) global.nano_enabled = true;
     global.widescreen_enabled = !thor_aspect_locked;
     widescreen = global.widescreen_enabled;
-    widescreen_space = widescreen ? 106 : 0;
+    widescreen_space = widescreen ? thor_wide_space : 0;
     if (!widescreen) __view_set(e__VW.Visible, 1, false);
     ini_open("config.ini");
     ini_write_real("DualScreen", "DeviceProfile", thor_profile);
@@ -149,9 +149,9 @@ function thor_setup_draw_page(_gameplay) {
         draw_text(160, 94, port_caption("Gameplay above, map below."));
         draw_set_font(fontGUI2);
     }
-    var _count = _order ? 2 : 4;
+    var _count = _order ? 2 : array_length(thor_setup_order);
     for (var _i = 0; _i < _count; ++_i) {
-        var _top = (_order ? 128 : 64) + _i * 32;
+        var _top = (_order ? 128 : 52) + _i * 32;
         draw_set_color(_i == thor_setup_choice ? make_color_rgb(16, 72, 4) : make_color_rgb(3, 16, 2));
         draw_rectangle(36, _top, 284, _top + 24, false);
         draw_set_color(_i == thor_setup_choice ? make_color_rgb(100, 240, 80) : make_color_rgb(24, 72, 12));
@@ -160,8 +160,8 @@ function thor_setup_draw_page(_gameplay) {
         draw_text(160, _top + 12, _order ? (_i == 0 ? port_caption("KEEP THIS ORDER") : port_caption("SWAP DISPLAYS")) : thor_setup_labels[_i]);
     }
     draw_set_font(fontMenuSmall);
-    if (_order) draw_text(160, 205, port_caption("Nano starts enabled on RG DS."));
-    draw_text(160, _order ? 220 : 212, port_caption("Change this later in Display settings."));
+    if (_order && thor_profile == 1) draw_text(160, 205, port_caption("Nano starts enabled on RG DS."));
+    draw_text(160, 220, port_caption("Change this later in Display settings."));
 }
 
 function thor_apply_hud_layout() {
@@ -187,6 +187,12 @@ function thor_profile_apply(_profile) {
     thor_width = _layout.width;
     thor_height = _layout.height;
     thor_scene_width = _layout.scene_width;
+    // The upper camera uses a 240-pixel-high slice of the profile's title scene.
+    thor_wide_space = min(426, thor_scene_width) - 320;
+    if (surface_exists(widescreen_surface) && surface_get_width(widescreen_surface) != 320 + thor_wide_space) {
+        surface_free(widescreen_surface);
+        widescreen_surface = -1;
+    }
     thor_page_y = _layout.page_y;
     thor_aspect_locked = _layout.aspect_locked;
     thor_pad = (thor_width - 310) / 2;
@@ -216,10 +222,11 @@ function thor_profile_apply(_profile) {
 }
 
 function thor_swap_supported(_profile) {
-    return _profile == 1 || _profile == 2;
+    return _profile == 1 || _profile == 2 || _profile == THOR_PROFILE_RG_DDS;
 }
 
 function thor_swap_key(_profile) {
+    if (_profile == THOR_PROFILE_RG_DDS) return "RGDDSSwapScreens";
     return _profile == 1 ? "RGDSSwapScreens" : "RetroidAddon";
 }
 

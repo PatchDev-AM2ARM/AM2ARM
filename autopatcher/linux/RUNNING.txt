@@ -1,6 +1,7 @@
-AM2ARM 1.6.2 Linux Autopatcher
+AM2ARM 1.6.4 Linux Launcher
 
-The Linux release has one ARM64 ZIP. From the repository root, read README.md
+The ARM64 Linux ZIP includes Standard 1.6.4 and Dual Screen 1.6.4.
+From the repository root, read README.md
 for installation on your particular firmware, the required card paths,
 supported editions and the published hardware verification.
 

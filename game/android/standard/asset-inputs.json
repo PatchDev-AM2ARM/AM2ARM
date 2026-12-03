@@ -3,7 +3,7 @@
   "edition": "standard",
   "platform": "android",
   "project_file": "AM2R-project.yyp",
-  "snapshot": "v1.6.2",
+  "snapshot": "v1.6.4",
   "bundle_sha256": "f07f07892bda0ccf1e37da25ef674cda4b12061d4937031c28a9a3ec4e757859",
   "source_files": [
     {
@@ -24,7 +24,7 @@
     {
       "path": "BUILDING.txt",
       "size": 1390,
-      "sha256": "d9d3d8c625c9ab98ae41a634a1d6ae51e0fda9322af2a5cb9392608658d3c36c"
+      "sha256": "79ff6702bcd99abdba8eb5737434270ada011510ef24b64a18c8980e192beeed"
     },
     {
       "path": "CODE-STYLE.txt",
@@ -49,12 +49,12 @@
     {
       "path": "README.txt",
       "size": 841,
-      "sha256": "bac0aac5b53c866ed040f2f5f4b3b22f9a13c976f7e947a5667571e3361308c1"
+      "sha256": "921b1fb107da17851162060a8e3b2f0ef53a18329046269db9a03b2fa2452aed"
     },
     {
       "path": "RUNTIME-INTEGRATION.txt",
       "size": 1705,
-      "sha256": "73b32c1000ed832a8b4757751e6b402d1b6761b330ce58f6d7a5f7b8d2fcc10a"
+      "sha256": "5d0e43c93bfb6abd202eba9c7e79e0b31607b6844b664cdcc74c7713ed993639"
     },
     {
       "path": "SAVE-SYNC.txt",
@@ -4704,7 +4704,7 @@
     {
       "path": "objects/oControl/Create_0.gml",
       "size": 160890,
-      "sha256": "a21cbfe1fad391b643ad0032883662803d77cd4a533c569b81f98433b507dfd8"
+      "sha256": "c9137a15addd2a4998e5c51ed1e60a33b19dcab715762c4947aabc115b2b9544"
     },
     {
       "path": "objects/oControl/Draw_0.gml",

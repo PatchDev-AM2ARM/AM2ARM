@@ -21,6 +21,7 @@ from patch_core import PatchError, sha256_file
 REQUIRED = {'edition.json', 'launch.sh', 'runtime/launch.py', 'data/runner', 'data/game.unx'}
 EDITABLE = {'data/game.ini', 'data/options.ini', 'data/modifiers.ini', 'data/gamecontrollerdb.txt'}
 HAPTICS = 'data/libAM2ARMHaptics.so'
+UPGRADE_FROM = {'1.6.4': ('1.6.3', '1.6.2', '1.6.1')}
 
 
 def find_original(app, card, ports):
@@ -140,19 +141,25 @@ class Library:
         self.bundle = app/'patcher/patch-bundle'
         self.files, self.release, self.haptics = {}, {}, {}
         rumble = read_object(app/'runtime/rumble/library.json')
+        descriptor = read_object(app/'runtime/edition-releases.json')
+        self.versions = {}
         for edition in EDITIONS:
             raw = (self.bundle/edition/'assembly.json').read_bytes()
             manifest = json.loads(raw)
-            if edition == 'standard':
-                self.version = manifest['version']
-            elif manifest['version'] != self.version:
-                raise PatchError('The bundled editions have different release versions.')
+            version = manifest['version']
+            if not isinstance(version, str) or not re.fullmatch(r'[0-9]+(?:[.][0-9]+)+', version):
+                raise PatchError('Invalid version in the installation manifest.')
+            self.versions[edition] = version
             self.files[edition] = expected_files(manifest)
             self.release[edition] = hashlib.sha256(raw).hexdigest()
             original = self.files[edition].get(HAPTICS, {}).get('sha256')
             self.haptics[edition] = rumble.get('brick') if original == rumble.get('original') else None
-        if not isinstance(self.version, str) or not re.fullmatch(r'[0-9]+(?:[.][0-9]+)+', self.version):
-            raise ValueError('Invalid version in the installation manifest.')
+        self.version = self.versions['dual']
+        if descriptor:
+            if descriptor.get('editions') != self.versions:
+                raise PatchError('The edition patches do not match this launcher.')
+        elif len(set(self.versions.values())) != 1:
+            raise PatchError('The bundled editions have different release versions.')
         self.output = self.data/'games'/self.version
         self.choice = self.data/'edition.txt'
 
@@ -181,16 +188,16 @@ class Library:
         return damaged
 
     def complete(self, game, edition, full=False):
-        return (matches_edition(read_object(game/'edition.json'), edition, self.version)
+        return (matches_edition(read_object(game/'edition.json'), edition, self.versions[edition])
                 and not self.damaged(game, edition, full))
 
-    def existing(self, edition, full=False):
+    def installation_path(self, edition):
         name = EDITIONS[edition]
         managed = self.output/name
-        if os.path.lexists(managed):
-            # A different installation can have independent saves for the same edition.
-            return managed if self.complete(managed, edition, full) else None
-        options = []
+        if os.path.lexists(managed) or os.path.lexists(managed.with_name(name+'.sh')):
+            return managed
+        versions = UPGRADE_FROM.get(self.versions[edition], ())
+        options = [self.data/'games'/version/name for version in versions]
         if edition == 'standard':
             for root in dict.fromkeys((self.card, self.app.parent, self.ports)):
                 try:
@@ -199,7 +206,15 @@ class Library:
                     pass
         options.extend((self.ports/name, self.app.parent/name, self.card/'ports'/name,
                         self.card/'AM2ARM/games'/name))
-        return next((game for game in dict.fromkeys(options) if self.complete(game, edition, full)), None)
+        for game in dict.fromkeys(options):
+            info = read_object(game/'edition.json')
+            if any(matches_edition(info, edition, version) for version in (self.versions[edition], *versions)):
+                return game
+        return managed
+
+    def existing(self, edition, full=False):
+        game = self.installation_path(edition)
+        return game if self.complete(game, edition, full) else None
 
     def selected(self, single):
         editions = ('standard',) if single else tuple(EDITIONS)
@@ -209,7 +224,7 @@ class Library:
             choice = ''
         if choice in editions:
             previous = self.existing(choice)
-            if previous or os.path.lexists(self.output/EDITIONS[choice]):
+            if previous or os.path.lexists(self.installation_path(choice)):
                 return previous
         games = [game for edition in editions if (game := self.existing(edition))]
         return games[0] if len(games) == 1 else None
@@ -232,7 +247,9 @@ class Library:
             if game is None:
                 if source is None or not Path(source).is_file():
                     raise PatchError('Choose your original AM2R 1.1 ZIP to install or repair this edition.')
-                game = self.output/EDITIONS[edition]
+                game = self.installation_path(edition)
+                if not game.is_relative_to(self.card) or game.resolve() != self.card.resolve()/game.relative_to(self.card):
+                    raise PatchError('The game installation uses a link outside its expected location.')
                 if os.path.lexists(game) or os.path.lexists(game.with_name(game.name+'.sh')):
                     digest = self.repair(game, source, edition, progress)
                 else:
@@ -246,7 +263,8 @@ class Library:
         if game.is_symlink() or (game.exists() and not game.is_dir()):
             raise PatchError('The generated game folder is a link or a file. Move it aside before repairing.')
         old = read_object(game/'edition.json')
-        if old.get('version') and not matches_edition(old, edition, self.version):
+        versions = (self.versions[edition], *UPGRADE_FROM.get(self.versions[edition], ()))
+        if old.get('version') and not any(matches_edition(old, edition, version) for version in versions):
             raise PatchError('A different edition occupies this game folder. Move it aside to keep it before installing.')
         missing_game = not game.exists()
         if not missing_game:
@@ -255,10 +273,10 @@ class Library:
                 repair_target(game, name)
         # Build and check the entire replacement before changing the installed program.
         # Each rename repairs one file atomically. An interrupted repair can be retried.
-        with tempfile.TemporaryDirectory(prefix='.am2arm-repair-', dir=self.output) as folder:
+        with tempfile.TemporaryDirectory(prefix='.am2arm-repair-', dir=game.parent) as folder:
             ready, digest = prepare_game(source, Path(folder), edition, progress, self.bundle)
             invalid, _ = inspect_files(ready, self.files[edition], {}, self.haptics[edition])
-            if invalid or not matches_edition(read_object(ready/'edition.json'), edition, self.version):
+            if invalid or not matches_edition(read_object(ready/'edition.json'), edition, self.versions[edition]):
                 raise PatchError('The rebuilt files failed verification. Check the installer and try again.')
             if missing_game:
                 # An interrupted install may leave its sibling Ports shortcut behind.

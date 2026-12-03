@@ -1,8 +1,9 @@
 AM2ARM Linux launcher
 
 The standalone download contains one am2arm-launcher folder. Its Ports,
-Apps and Tools shortcuts start the same launcher in auto mode. See
-README-card.txt for the card instructions.
+Apps and Tools shortcuts start the same launcher in auto mode. The 1.6.4
+card instructions are in launcher/linux/launcher/AM2ARM-READ-ME.txt at
+the repository root.
 
 runtime/first_run.py locates an original Windows ZIP and checks installed
 editions against the bundled release version. first_run_gui.py uses the
@@ -37,12 +38,16 @@ in AM2ARM/runtime/kms. The Wayland adapter in the installed game and this
 KMSDRM adapter have different entry points and stay in their own directories.
 Upstream GL4ES license and source details are in native/linux.
 
-Run the launcher tests from the repository root:
+The graphical checks need the Linux patcher artwork. Restore autopatcher/linux
+as described in docs/README.md, then run the tests from the repository root:
 
   PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=native/unified/runtime:autopatcher/linux \
     python3 -m unittest discover -s native/unified/tests
 
-Assembling the launcher
+Assembling the 1.6.3 base launcher
+
+For the 1.6.4 player download, follow launcher/linux/README.md from the
+repository root. The instructions below build its earlier standalone base.
 
 For launcher-only changes, extract the verified standalone 1.6.3 ZIP. Use
 its am2arm-launcher/AM2ARM directory as BASE and its patcher/patch-bundle

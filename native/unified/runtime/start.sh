@@ -19,7 +19,7 @@ case "$frontend" in
 esac
 mkdir -p "$app/logs" "$app/patcher/input"
 exec >> "$app/logs/compatibility.txt" 2>&1
-printf '\nAM2ARM 1.6.3 | %s | %s | %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$frontend" "$mode"
+printf '\nAM2ARM 1.6.4 | %s | %s | %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$frontend" "$mode"
 if [ -r /proc/device-tree/model ]; then printf 'Board: '; tr '\000' ' ' < /proc/device-tree/model; printf '\n'; fi
 case "$(uname -m)" in aarch64|arm64) ;; *) echo 'This release requires ARM64 Linux.'; exit 1 ;; esac
 export SDCARD_PATH="$card" AM2ARM_FRONTEND="$frontend" AM2ARM_MENU_NAME="$menu"

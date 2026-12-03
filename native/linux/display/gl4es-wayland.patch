@@ -231,7 +231,7 @@
 +PUBLIC unsigned long am2r_native_touch_events(void){return touch_events;}
 --- /dev/null
 +++ b/src/glx/native-wayland.c
-@@ -0,0 +1,145 @@
+@@ -0,0 +1,185 @@
 +/* Private native Wayland adapter for the game's two physical displays. */
 +#include <poll.h>
 +#include <stdint.h>
@@ -252,6 +252,30 @@
 +static int configured, closed, width, height;
 +static struct wl_output *outputs[8];
 +static unsigned output_count;
++static int dds_output_order;
++static struct panel_mode { int width, height; } panel_modes[8];
++
++static void output_geometry(void *data, struct wl_output *output, int32_t x, int32_t y,
++        int32_t physical_width, int32_t physical_height, int32_t subpixel,
++        const char *make, const char *model, int32_t transform) {
++    (void)data; (void)output; (void)x; (void)y; (void)physical_width;
++    (void)physical_height; (void)subpixel; (void)make; (void)model; (void)transform;
++}
++static void output_mode(void *data, struct wl_output *output, uint32_t flags,
++        int32_t w, int32_t h, int32_t refresh) {
++    (void)output; (void)refresh;
++    if (flags & WL_OUTPUT_MODE_CURRENT) {
++        struct panel_mode *mode = data;
++        mode->width = w; mode->height = h;
++    }
++}
++static const struct wl_output_listener panel_listener = {
++    .geometry = output_geometry, .mode = output_mode
++};
++static int panel_matches(struct panel_mode mode, int width, int height) {
++    return (mode.width == width && mode.height == height) ||
++           (mode.width == height && mode.height == width);
++}
 +
 +static void output_enter(void *data, struct wl_surface *s, struct wl_output *out) {
 +    (void)data;
@@ -286,9 +310,12 @@
 +        shell = wl_registry_bind(registry, name, &xdg_wm_base_interface, 1);
 +        xdg_wm_base_add_listener(shell, &shell_listener, NULL);
 +    }
-+    if (!strcmp(interface, "wl_output") && output_count < 8)
-+        outputs[output_count++] = wl_registry_bind(registry, name,
-+                                                   &wl_output_interface, 1);
++    if (!strcmp(interface, "wl_output") && output_count < 8) {
++        unsigned index = output_count++;
++        outputs[index] = wl_registry_bind(registry, name, &wl_output_interface, 1);
++        if (dds_output_order)
++            wl_output_add_listener(outputs[index], &panel_listener, &panel_modes[index]);
++    }
 +}
 +static void removed(void *data, struct wl_registry *registry, uint32_t name) {
 +    (void)data; (void)registry; (void)name;
@@ -299,11 +326,24 @@
 +    if (display) return display;
 +    display = wl_display_connect(NULL);
 +    if (!display) return NULL;
++    dds_output_order = getenv("AM2ARM_DDS_PANELS") != NULL;
 +    struct wl_registry *registry = wl_display_get_registry(display);
 +    wl_registry_add_listener(registry, &registry_listener, NULL);
 +    if (wl_display_roundtrip(display) < 0 || !compositor || !shell) {
 +        fprintf(stderr, "NATIVE_WAYLAND missing compositor or xdg shell\n");
 +        return NULL;
++    }
++    // Registry announcements arrive before the mode events on the bound outputs.
++    // Keep a manual swap relative to the panel sizes even on reversed firmware.
++    if (dds_output_order && output_count == 2) {
++        if (wl_display_roundtrip(display) < 0) return NULL;
++        if (panel_matches(panel_modes[0], 960, 720) &&
++            panel_matches(panel_modes[1], 1200, 720)) {
++            struct wl_output *lower = outputs[0];
++            outputs[0] = outputs[1];
++            outputs[1] = lower;
++            fprintf(stderr, "NATIVE_WAYLAND RG DDS gameplay on 1200x720 output 1\n");
++        }
 +    }
 +    return display;
 +}

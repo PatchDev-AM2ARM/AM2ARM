@@ -3,7 +3,7 @@
   "edition": "standard",
   "platform": "linux",
   "project_file": "AM2RStandardLinux.yyp",
-  "snapshot": "v1.6.3",
+  "snapshot": "v1.6.4",
   "bundle_sha256": "f07f07892bda0ccf1e37da25ef674cda4b12061d4937031c28a9a3ec4e757859",
   "source_files": [
     {
@@ -24,7 +24,7 @@
     {
       "path": "BUILDING.txt",
       "size": 2498,
-      "sha256": "f5faf26d8886d376f1181fd5df193ca10d7f438a034202eb12d6b697567daf43"
+      "sha256": "e34331918d1251d3a8e429a2ffe15349405a053b0e25e39ce06df178d9cfb956"
     },
     {
       "path": "CODE-STYLE.txt",
@@ -49,7 +49,7 @@
     {
       "path": "README.txt",
       "size": 851,
-      "sha256": "28b99516ee21412dbc8ec2611c04a66d6caf58d4444804c4ad1fe22584bd8725"
+      "sha256": "b5ed7c38507df6447aa12a61aa287aa033ee6c75e46be41b61d4e05c9dd212c4"
     },
     {
       "path": "SOURCE-MAP.txt",
@@ -4694,7 +4694,7 @@
     {
       "path": "objects/oControl/Create_0.gml",
       "size": 161515,
-      "sha256": "bced0e3202c29fe1ad427748072c6be553669948bcf4666880a4801c2fa0baf7"
+      "sha256": "3401d061ae6fd1ecaf30d0f0a788c6a20c783e7c7a2faf42857b4e0f83d18acb"
     },
     {
       "path": "objects/oControl/Draw_0.gml",
@@ -20899,7 +20899,7 @@
     {
       "path": "options/linux/options_linux.yy",
       "size": 961,
-      "sha256": "cf96a02f5c09b994f7567ddf0861504a473147dbb5ba9916bcae493df24bf854"
+      "sha256": "0db3845f6868dea5c7824f592071de9cb11063cc5bcf6053f7e9f645f8fb7cc7"
     },
     {
       "path": "options/mac/options_mac.yy",

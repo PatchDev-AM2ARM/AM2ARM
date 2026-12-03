@@ -1,4 +1,4 @@
-Building AM2ARM 1.6.2 — Android Dual Screen
+Building AM2ARM 1.6.4 — Android Dual Screen
 
 Restore the matching media with the repository restorer and your original
 AM2R 1.1 ZIP as described in README.txt. Install GameMaker Beta IDE
@@ -10,8 +10,8 @@ Open AM2R-project.yyp and build Android ARM64 with YYC. Use the matching Android
 Autopatcher source in autopatcher/android.
 Apply prepare_game_metadata.py and prepare_runtime_performance.py to isolated
 project/runtime copies before compiling. game-metadata/game.json is authoritative:
-Android versionName is 1.6.2 and versionCode is 1005017. Display labels are
-AM2ARM and AM2ARM DS; the in-game title is V1.6.2. Preserve com.community.am2r
+Dual Screen versionName is 1.6.4 and versionCode is 1005019. Display labels are
+AM2ARM and AM2ARM DS; the Dual Screen title is V1.6.4. Preserve com.community.am2r
 for Standard and com.community.am2rdual for Dual Screen, numeric game_id 0 and
 the existing save format. Read RUNTIME-INTEGRATION.txt for controller handling.
 

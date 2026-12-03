@@ -1,6 +1,8 @@
-# Building from the 1.6.3 source
+# Building from the 1.6.4 source
 
-Get the repository at tag **v1.6.3-launcher-beta.1** or download the [matching launcher source ZIP](https://github.com/PatchDev-AM2ARM/AM2ARM/archive/refs/tags/v1.6.3-launcher-beta.1.zip). Both contain the editable projects for this launcher. For the ZIP, extract it and open the directory containing `game`, `autopatcher` and `restoration`. The commands below run from that directory. This tag builds Linux 1.6.3 and Android 1.6.2.
+Select tag **v1.6.4** in the repository and choose **Code → Download ZIP**, or clone that tag with Git. Extract or open the folder containing `game`, `autopatcher` and `restoration`. Run the commands below from that folder.
+
+All four game projects build as 1.6.4. The RG DDS display profile is part of the two Dual Screen projects.
 
 | Project | Folder | Entry point |
 | --- | --- | --- |
@@ -9,14 +11,14 @@ Get the repository at tag **v1.6.3-launcher-beta.1** or download the [matching l
 | Linux Standard | `game/linux/standard` | `AM2RStandardLinux.yyp` |
 | Linux Dual Screen | `game/linux/dual-screen` | `AM2RDualLinux.yyp` |
 | Android Autopatcher | `autopatcher/android` | `app-android` for the app, `am2r_android_patcher.py` for the PC utility |
-| Linux Launcher | [`launcher/linux`](../launcher/linux/README.md) | `build_launcher.py` for the handheld download |
+| Linux Launcher | [`launcher/linux`](../launcher/linux/README.md) | `update_launcher.py` for the 1.6.4 handheld download |
 | Linux patcher core and utilities | `autopatcher/linux` | `handheld_launch.py` for handhelds, `linux_patcher.py` for desktop use |
 
-The standalone Linux launcher packages the published game patches. It builds from the published 1.6.3 Linux package, two verified Westonpack libraries and a reproducible audio bundle from pinned Debian ARM64 packages. [Build and test the Linux launcher](../launcher/linux/README.md)
+The 1.6.4 launcher packages both edition patches with the runtime from the verified 1.6.3 Beta 1 launcher. [Build and test the Linux launcher](../launcher/linux/README.md)
 
 ## Restore the missing project inputs
 
-Install Python 3.11 or newer and xdelta3 on your development computer. Keep your own original Windows `AM2R_11.zip` and the **AM2ARM-Source-Restore-1.6.1.zip** download. The 1.6.3 catalog is in this checkout. It reuses the same binary patches as 1.6.1. Place the checkout on a filesystem that supports hard links, such as NTFS or ext4. Once you have those inputs, the following commands work offline. [Download the matching patch pack from v1.6.1](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.1/AM2ARM-Source-Restore-1.6.1.zip).
+Install Python 3.11 or newer and xdelta3 on your development computer. Keep your own original Windows `AM2R_11.zip` and the **AM2ARM-Source-Restore-1.6.1.zip** download. The matching catalog is in this checkout. It reuses the same binary patches as 1.6.1. Place the checkout on a filesystem that supports hard links, such as NTFS or ext4. Once you have those inputs, the following commands work offline. [Download the matching patch pack from v1.6.1](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.1/AM2ARM-Source-Restore-1.6.1.zip).
 
 1. Prepare the bundle once. Pass the downloaded ZIP itself.
 

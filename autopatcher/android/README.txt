@@ -1,4 +1,6 @@
-AM2ARM 1.6.2 — Android Autopatcher source
+AM2ARM 1.6.4 — Android Autopatcher source
+
+The Android Autopatcher builds Standard 1.6.4 and Dual Screen 1.6.4.
 
 From the repository root, prepare the restoration bundle using docs/README.md.
 Use your original Windows AM2R 1.1 ZIP to restore the interface artwork,

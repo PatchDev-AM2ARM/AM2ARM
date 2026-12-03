@@ -3,7 +3,7 @@
     "url": "https://github.com/ptitSeb/gl4es",
     "revision": "bc4314d8369f169d3fa81c5ed1b46b3dba4e74a5",
     "archive_sha256": "2ef4d54c58d1e9db319bb8f91509b72effe3c5229096a0c6d39e1b2c26bdfef3",
-    "patch_sha256": "b7ccd325413d87881bc7131397d49a29c6fef6181fd30b714a65e4dda37d2164"
+    "patch_sha256": "c40c7615b3b4c46280354e46170518e8dda272c04c37b0db256398fb9aa124d5"
   },
   "files": {
     "Android.mk": "7d4b3abde1134421131f5b8fa89bcd7f47ab8d4acc314947319b3246ff244a34",
@@ -244,7 +244,7 @@
     "src/glx/hardext.h": "e9ec75cf365790aaad2a1bc70c1e92aaf126c48220d6393f1bd89154a1a37abd",
     "src/glx/lookup.c": "364f8573c066384e1b82453565951bc949289f7247e3aa05018d9558b31ac62a",
     "src/glx/native-lower.inc": "0d89d3a19e8c63139f5d3ff1b0a79a0ef5739e2751e35ca01c90bc9469e8a582",
-    "src/glx/native-wayland.c": "29f3f787a1bec805a4944f3f54a1a9143363c1e4f231b0618872973d880659ab",
+    "src/glx/native-wayland.c": "32cbbe87cb50097d4fee67cc29a161b3f1534439a920378390afe5a13c5418c1",
     "src/glx/rpi.c": "e9d9c27ae024b5e5becd7c6c3aa3f079ebdb31dce7905d69de0ff684662f2ae8",
     "src/glx/rpi.h": "0f99ff752d409482aa6119b609d19d4145c5d531eb1693e4391a577386ed60a3",
     "src/glx/streaming.c": "cc85ff45117cd4a4255fa1de4520543369c4cbc5fcad9601f4fead438c6526e7",

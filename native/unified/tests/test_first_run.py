@@ -82,6 +82,43 @@ class FirstLaunchTests(unittest.TestCase):
         (self.card/'AM2R_11.zip').write_bytes(b'bad download')
         self.assertIsNone(find_original(self.app, self.card, self.ports))
 
+    def test_both_editions_upgrade_in_place_and_reopen_their_own_save(self):
+        old_root = self.library.output
+        donor = donor_at(self.card/'AM2ARM/AM2R_11.zip')
+        write_manifests(self.app, version='1.6.4')
+        library = Library(self.app, self.card, self.ports)
+        for key, label in (('standard', 'standard'), ('dual', 'dual-screen')):
+            with self.subTest(key=key):
+                game = game_at(old_root/EDITIONS[key], label)
+                save = game/'state/save1'
+                save.parent.mkdir()
+                save.write_bytes(label.encode())
+                (game/'data/options.ini').write_bytes(b'custom display')
+
+                def rebuild(source, output, edition, progress, patch_root=None):
+                    return game_at(output/EDITIONS[edition], label, '1.6.4'), 'digest'
+
+                with patch('first_run.prepare_game', side_effect=rebuild):
+                    installed, _ = library.install(donor, library.output, key, lambda *_: None)
+                self.assertEqual(installed, game)
+                self.assertTrue(library.complete(game, key, full=True))
+                self.assertEqual(save.read_bytes(), label.encode())
+                self.assertEqual((game/'data/options.ini').read_bytes(), b'custom display')
+                reopened = Library(self.app, self.card, self.ports)
+                self.assertEqual(reopened.install(None, reopened.output, key, lambda *_: None), (game, None))
+
+    def test_previous_ports_install_keeps_its_save_directory(self):
+        game = game_at(self.ports/EDITIONS['standard'])
+        write_manifests(self.app, version='1.6.4')
+        library = Library(self.app, self.card, self.ports)
+        donor = donor_at(self.card/'AM2ARM/AM2R_11.zip')
+        def rebuild(source, output, edition, progress, patch_root=None):
+            return game_at(output/EDITIONS[edition], version='1.6.4'), 'digest'
+        with patch('first_run.prepare_game', side_effect=rebuild):
+            installed, _ = library.install(donor, library.output, 'standard', lambda *_: None)
+        self.assertEqual(installed, game)
+        self.assertEqual(library.existing('standard', full=True), game)
+
     def test_detects_a_renamed_original_in_the_legacy_input_folder(self):
         donor = donor_at(self.app/'patcher/input/my backup.zip')
         self.assertEqual(find_original(self.app, self.card, self.ports), donor)

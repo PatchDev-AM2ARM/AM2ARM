@@ -1,4 +1,7 @@
-if(!oControl.mod_IGT) instance_destroy();
+if (!oControl.mod_IGT) {
+    instance_destroy();
+    exit;
+}
 if (surface_exists(igt_surface) && (surface_get_width(igt_surface) < (320 + oControl.widescreen_space))) { // widescreen fix
     surface_free(igt_surface);
 }

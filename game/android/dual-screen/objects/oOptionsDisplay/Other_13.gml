@@ -21,4 +21,4 @@ tip[opShowScans] = get_text("OptionsDisplay", "ScanNotifications_Tip");
 tip[opLanguage] = get_text("OptionsDisplay", "Language_Tip");
 tip[menuSize] = get_text("GlobalOptions", "ExitMain_Tip");
 
-tip[opSwapScreens] = port_caption(oControl.thor_profile == 2 ? "Send gameplay to the USB screen and the map to this device." : "Swap the gameplay and map screens on RG DS.");
+tip[opSwapScreens] = port_caption(oControl.thor_profile == 2 ? "Send gameplay to the USB screen and the map to this device." : (oControl.thor_profile == THOR_PROFILE_RG_DDS ? "Gameplay above, map below." : "Swap the gameplay and map screens on RG DS."));

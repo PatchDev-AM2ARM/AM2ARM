@@ -90,7 +90,7 @@ if (active) {
                 
                 if (global.opfullscreen == 0) {
                     set_window_scale(window_get_height()/240);
-                    window_set_position(window_get_x()+((53-(global.widescreen_enabled*106))*(window_get_height()/240)),window_get_y());
+                    window_set_position(window_get_x()+((oControl.thor_wide_space * (0.5 - global.widescreen_enabled))*(window_get_height()/240)),window_get_y());
                 }
                 if (global.opfullscreen == 1 || os_type == os_android) {
                     display_reset(0, global.opvsync);

@@ -161,7 +161,7 @@ def display_options(device, env, needs_gles):
 
 
 def report(device):
-    details = {'package': 'AM2ARM 1.6.3', 'menu': os.environ.get('AM2ARM_MENU_NAME'),
+    details = {'package': 'AM2ARM 1.6.4', 'menu': os.environ.get('AM2ARM_MENU_NAME'),
                'spruce': (CARD/'spruce').is_dir(),
                'device': device, 'display': display_size(device),
                'machine': platform.machine(),

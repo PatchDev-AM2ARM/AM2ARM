@@ -1,10 +1,10 @@
 {
   "product": "AM2ARM",
-  "version": "1.6.3",
-  "title_version": "V1.6.3",
+  "version": "1.6.4",
+  "title_version": "V1.6.4",
   "base_game": "AM2R Community Updates 1.5.5",
   "repository": "https://github.com/PatchDev-AM2ARM/AM2ARM",
-  "release_tag": "v1.6.3",
+  "release_tag": "v1.6.4",
   "channel": "prerelease",
   "platforms": [
     "android-arm64",
@@ -15,16 +15,27 @@
     "dual-screen"
   ],
   "android": {
-    "game_version_code": 1005017,
-    "patcher_version_code": 21,
+    "game_version_code": 1005019,
+    "patcher_version_code": 23,
     "standard_package": "com.community.am2r",
     "dual_package": "com.community.am2rdual",
-    "version": "1.6.2",
-    "title_version": "V1.6.2",
-    "release_tag": "v1.6.2"
+    "version": "1.6.4",
+    "title_version": "V1.6.4",
+    "release_tag": "v1.6.4",
+    "edition_versions": {
+      "standard": "1.6.4",
+      "dual-screen": "1.6.4"
+    },
+    "download": "AM2ARM-Autopatcher-1.6.4.apk",
+    "download_bytes": 645014768,
+    "download_sha256": "c00f968f5b0f23796c4f61be3ba22370c6910c6f50f8bae1af45e10b30a50f82",
+    "edition_game_version_codes": {
+      "standard": 1005019,
+      "dual-screen": 1005019
+    }
   },
   "linux": {
-    "download": "AM2ARM-Launcher-1.6.3-beta.1-linux-arm64.zip",
+    "download": "AM2ARM-Launcher-1.6.4-linux-arm64.zip",
     "verified_platforms": [
       "BATLEXP G350 dArkOS v11172026 Standard (launcher Beta 1)",
       "TrimUI Brick muOS 2606.0 Andromeda exFAT Standard (launcher Beta 1)",
@@ -92,19 +103,35 @@
       }
     },
     "compatibility": "README.md#compatibility",
-    "version": "1.6.3",
-    "title_version": "V1.6.3",
+    "version": "1.6.4",
+    "title_version": "V1.6.4",
     "hardware_evidence_version": "Beta 1 Standard was checked on the dArkOS G350 and the muOS Brick for original ZIP discovery, installation, gameplay output, sound, controls and direct relaunch. Other hardware rows record earlier launcher or game checks.",
-    "release_tag": "v1.6.3",
-    "source_tag": "v1.6.3-launcher-beta.1",
+    "release_tag": "v1.6.4",
     "launcher": "AM2ARM Launcher",
-    "launcher_beta": 1,
     "original_zip_folder": "AM2ARM/",
     "source": "launcher/linux",
     "dependencies": "native/unified/menus/dependencies/README.md",
-    "download_sha256": "3f7e0ccb00f1b64955b62899421832dd1c5980a937143b65f98eca8a178a695a",
-    "download_bytes": 631736812
+    "download_sha256": "1db916a0661b23d02b2868f20e85b1fd3fc6fd113cb0ab1f41aa785025e86551",
+    "download_bytes": 631747228,
+    "edition_versions": {
+      "standard": "1.6.4",
+      "dual-screen": "1.6.4"
+    }
   },
   "original_input": "Original Windows AM2R 1.1 ZIP",
-  "complete_game_in_download": false
+  "complete_game_in_download": false,
+  "dual_screen_profiles": {
+    "rg_dds": {
+      "label": "RG DDS",
+      "upper": [
+        1200,
+        720
+      ],
+      "lower": [
+        960,
+        720
+      ],
+      "validation": "Emulated panel geometry. Physical device confirmation pending."
+    }
+  }
 }

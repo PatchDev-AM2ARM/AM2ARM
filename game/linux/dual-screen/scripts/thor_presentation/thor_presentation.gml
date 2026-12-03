@@ -95,7 +95,7 @@ function thor_draw_paused_upper() {
 // The add-on receives the displayed picture without the handheld's letterbox.
 // Each producer supplies its actual bounds; setup and loading retain the window.
 function thor_swap_capture_area(_x, _y, _width, _height) {
-    if (thor_profile != 2) return;
+    if (thor_profile != 2 && thor_profile != THOR_PROFILE_RG_DDS) return;
     var _window_width = window_get_width(), _window_height = window_get_height();
     var _left = clamp(round(_x), 0, _window_width - 1);
     var _top = clamp(round(_y), 0, _window_height - 1);

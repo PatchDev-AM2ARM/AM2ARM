@@ -99,7 +99,7 @@ def board_model():
         stock_model = Path("/sys/class/anbernic_misc/model").read_bytes().strip().lower()
     except OSError:
         stock_model = b""
-    if stock_model == b"rgds":
+    if stock_model in (b"rgds", b"rgdds"):
         return stock_model
     try:
         return Path("/proc/device-tree/model").read_bytes().rstrip(b"\0").lower()
@@ -129,7 +129,8 @@ def single_screen(backend):
             continue
     if connected:
         return connected < 2
-    return not is_rg_ds(board_model())
+    model = board_model()
+    return not (is_rg_ds(model) or any(name in model for name in (b"rg dds", b"rg-dds", b"rgdds")))
 
 
 def remembered_edition(library):

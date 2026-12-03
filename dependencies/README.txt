@@ -1,7 +1,7 @@
-AM2ARM 1.6.3 corresponding runtime sources
+AM2ARM Linux runtime sources
 
 These two archives on the AM2ARM v1.6.1 tag supply the unchanged Debian
-dependency sources used by the 1.6.3 Linux launcher. Save them once for offline use.
+dependency sources used by the 1.6.4 Linux launcher. Save them once for offline use.
 
 General handheld runtime, Debian sources and packaging:
 AM2ARM-1.6.1-dependency-sources.zip

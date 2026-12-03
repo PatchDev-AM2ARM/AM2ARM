@@ -5,6 +5,7 @@
 /// Dedicated Thor lower display. All coordinates are independent of the upper viewport.
 /// @description Initialize the controller-owned display state once.
 /// @context oControl
+#macro THOR_PROFILE_RG_DDS 4
 function thor_init() {
     // Use the validated pacing on every launch, independently of observation.
     display_set_timing_method(tm_sleep);
@@ -56,7 +57,8 @@ function thor_init() {
         {name:"RG DS", width:320, height:240, scene_width:320, page_y:0, page_buttons:226, aspect_locked:true},
         {name:"Retroid Duo", width:320, height:240, scene_width:426, page_y:0, page_buttons:226, aspect_locked:false},
         // 342x256 at 3x covers 1024x768, trimming only one empty edge pixel per side.
-        {name:"AYANEO DS", width:342, height:256, scene_width:456, page_y:8, page_buttons:242, aspect_locked:false}
+        {name:"AYANEO DS", width:342, height:256, scene_width:456, page_y:8, page_buttons:242, aspect_locked:false},
+        {name:"RG DDS", width:320, height:240, scene_width:400, page_y:0, page_buttons:226, aspect_locked:false}
     ];
     thor_profile = 0;
     // RG DS exposes its lower panel as the default display on stock Android too.
@@ -65,13 +67,14 @@ function thor_init() {
     thor_setup_needed = false;
     thor_setup_stage = 0;
     thor_setup_saved_swap = false;
-    thor_setup_order = [0, 1, 3, 2];
-    thor_setup_labels = ["AYN THOR", "RG DS", "AYANEO DS", "RETROID POCKET DUO"];
+    thor_setup_order = [0, 1, THOR_PROFILE_RG_DDS, 3, 2];
+    thor_setup_labels = ["AYN THOR", "RG DS", "RG DDS", "AYANEO DS", "RETROID POCKET DUO"];
     thor_setup_choice = 0;
     thor_setup_tap = -1;
     thor_setup_ready = false;
     thor_setup_surface = -1;
     thor_width = 310; thor_height = 270; thor_pad = 0;
+    thor_wide_space = 106;
     thor_scene_width = 426; thor_page_y = 0; thor_aspect_locked = false;
     thor_page_buttons_top = 237;
     // Mark render surfaces as absent; draw paths create them when their image is first needed.

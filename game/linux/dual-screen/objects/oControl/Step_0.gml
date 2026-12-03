@@ -88,7 +88,7 @@ var _display_window_width = window_get_width();
 var _display_window_height = window_get_height();
 // Android uses the drawable window directly. Avoid calculating the desktop
 // fullscreen layout first, only to replace it with the Android result.
-if (os_type == os_android) {
+if (os_type == os_android || (os_type == os_linux && thor_profile == THOR_PROFILE_RG_DDS)) {
     display_scale = android_display_scale_for_window(320 + widescreen_space, 240,
         _display_window_width, _display_window_height);
     displayx = (_display_window_width - (320 + widescreen_space) * display_scale) / 2;

@@ -357,7 +357,7 @@ ini_close();
 // NOT Dymanic Version Number
 global.fontVersion = font_add_sprite_ext(sVersionFont, "V.0123456789b", true, 1);
 
-global.am2r_version = "V1.6.2"; // Shared release label; original title artwork is retained.
+global.am2r_version = "V1.6.4"; // Shared release label; original title artwork is retained.
 global.optionalMusicInstalled = false; // musItemAmb2 + musTester are OPTIONAL streamed tracks the community
 // patch pipeline never ships (absent from the HQ music set AND the reference install). Our imported assets
 // hold tiny placeholder audio for them, so "is the real file present" must be answered NO to match reference

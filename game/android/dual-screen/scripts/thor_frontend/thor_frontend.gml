@@ -180,8 +180,8 @@ function thor_draw_frontend_upper() {
         // Fit the supplied lettering, excluding its transparent outer padding.
         // Draw directly on every upper panel so RG DS also keeps the full detail.
         var _logo_width = 1618, _logo_height = 447;
-        var _logo_window_width = thor_profile == 2 && thor_swap_active() ? _scene_width * _scale : window_get_width();
-        var _logo_window_height = thor_profile == 2 && thor_swap_active() ? _upper_height * _scale : window_get_height();
+        var _logo_window_width = (thor_profile == 2 || thor_profile == THOR_PROFILE_RG_DDS) && thor_swap_active() ? _scene_width * _scale : window_get_width();
+        var _logo_window_height = (thor_profile == 2 || thor_profile == THOR_PROFILE_RG_DDS) && thor_swap_active() ? _upper_height * _scale : window_get_height();
         var _logo_scale = min(_logo_window_width * 0.82 / _logo_width,
             _logo_window_height * 0.52 / _logo_height);
         var _logo_filter = gpu_get_texfilter();

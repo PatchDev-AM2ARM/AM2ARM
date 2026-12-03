@@ -3,7 +3,7 @@
   "edition": "autopatcher",
   "platform": "linux",
   "project_kind": "autopatcher",
-  "snapshot": "v1.6.3",
+  "snapshot": "v1.6.4",
   "project_file": "linux_patcher.py",
   "bundle_path": "patcher-assets",
   "bundle_sha256": "3c3e532b2aa3cc755b8fcd012c24bf535dc2b232ce189725ad6d046581ceed63",
@@ -15,13 +15,13 @@
     },
     {
       "path": "README.txt",
-      "size": 1267,
-      "sha256": "0c63a102f1f6e665b2bb860088ce2e5f81c7d4fd82f79775e4ca9d1337e0c55b"
+      "size": 1415,
+      "sha256": "85f52875f07d95e6907e2e7fcac1691e0a7ce9f67a8de03bbdd3318cea428419"
     },
     {
       "path": "RUNNING.txt",
-      "size": 756,
-      "sha256": "24a61273143cba4ee73b372886b81f60dc4d20ba8914847c81c14018f1b47df9"
+      "size": 783,
+      "sha256": "97e9b943815ebf0f4aab45c5992a5f993fe038d13a44a2a4a7aee9ef4b4cc881"
     },
     {
       "path": "build_portable.py",
@@ -51,7 +51,7 @@
     {
       "path": "handheld_gui.py",
       "size": 23958,
-      "sha256": "f1ea6d2ec17c4b7425c12df74d4965502c00180400fd66488e7dbee4f4d3ec3c"
+      "sha256": "932a895475498428c4fdd1d07bcd748dcf665d0e5f00bdf574f472c2eb55fb19"
     },
     {
       "path": "handheld_input.py",
@@ -330,37 +330,37 @@
     {
       "path": "patch-bundle/dual/assembly.json",
       "size": 35581,
-      "sha256": "4a5467d8bb706c0c062bf9baea441b657f9f32966e9ccaa78abfb65885c306b5",
+      "sha256": "febf57b7eb8236c3113224fd3a78d699d76597dbb45c4c4e85c97f65051a280e",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/dual/game_data.xdelta",
-      "size": 33085708,
-      "sha256": "ec234e3e92e6c217ea0481c8f50e815803760c9123adaaee65c903277390bd21",
+      "size": 33085847,
+      "sha256": "01a2ba6035e478362b4a7cd79378052da3e9f3b9dd8f9ff9296f3aa703e32e38",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/dual/wrapper.bin",
-      "size": 258261527,
-      "sha256": "8a5bb899b06da707113759fc19c7ec39f8a7a3e5908b148f156d29c5bfed38dc",
+      "size": 258267466,
+      "sha256": "cef670c43731ad638300803328347cb783ec30c668eaed591960fa57cad72d8f",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/standard/assembly.json",
       "size": 35448,
-      "sha256": "f8a994c9271ed2dda29bc6a33c12611afff8f64a9e7084162a82e80afce748d0",
+      "sha256": "723adea653d993f96c7b2ed8baa6eb8798d6f17b71f3186f5e945924f5987b9e",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/standard/game_data.xdelta",
-      "size": 33062166,
-      "sha256": "d777a69098b568db73b86804ba8d258c3d762a3fcd5c455bdf4872614640fa8f",
+      "size": 33062167,
+      "sha256": "1ece8985a9b7f89f68e691168f69e5605208b4d853b00c946b7e7d0f835ddf40",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/standard/wrapper.bin",
-      "size": 257927485,
-      "sha256": "614afd9f640de8a6df5f9c04e5e1833461016e5968572253d14bfdbb9fe5894b",
+      "size": 257927489,
+      "sha256": "232f722504a56f73a92c94b98c792f8865c6eee64bf5a4982580b9fb33841552",
       "build_from": "make_patch_data.py"
     }
   ],

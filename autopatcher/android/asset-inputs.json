@@ -3,7 +3,7 @@
   "edition": "autopatcher",
   "platform": "android",
   "project_kind": "autopatcher",
-  "snapshot": "v1.6.2",
+  "snapshot": "v1.6.4",
   "project_file": "am2r_android_patcher.py",
   "bundle_path": "patcher-assets",
   "bundle_sha256": "3c3e532b2aa3cc755b8fcd012c24bf535dc2b232ce189725ad6d046581ceed63",
@@ -21,17 +21,17 @@
     {
       "path": "README.md",
       "size": 2498,
-      "sha256": "ca3c99f71253402f96263f79a166ca20b0e51e666a06906d2305611623a93197"
+      "sha256": "b322bf676f6c7c8c010c0602eaab576f30db92a4ece27a5b7047ee0f17a5b444"
     },
     {
       "path": "README.txt",
-      "size": 1149,
-      "sha256": "cd8e71afd48244b2719f3ec7cdd31b7cf442bd0bdd35f1ddfa898caf78abf3e5"
+      "size": 1219,
+      "sha256": "7475d403b25112539b3e630c93f915ae8322ca1d55f86379fde3dd4212da12e7"
     },
     {
       "path": "RELEASE-NOTES.txt",
-      "size": 826,
-      "sha256": "860c8654fcc2b3fc29b1e246f368785e1024889a2fba9d93848b2aefc04bf742"
+      "size": 901,
+      "sha256": "5eac1412ebde12a31bd572ce55f951a90290161f53e630cefe3a092a45eb6c09"
     },
     {
       "path": "SAVE-SYNC.txt",
@@ -45,8 +45,8 @@
     },
     {
       "path": "app-android/app/build.gradle",
-      "size": 2696,
-      "sha256": "f7a0ebf475ee06d0c01c438fe546cc5106578b15d9ec19c3aabb4b14900bebc7"
+      "size": 2709,
+      "sha256": "520fccba7397af0718df4b59d0dc63622190089876ccfeeab5029fe73236028f"
     },
     {
       "path": "app-android/app/src/main/AndroidManifest.xml",
@@ -75,8 +75,8 @@
     },
     {
       "path": "app-android/app/src/main/java/com/community/am2r/patcher/PatcherActivity.java",
-      "size": 19534,
-      "sha256": "d244129457294543b45211fb11f2928c3318925493f43b7023899c8a585493c5"
+      "size": 19556,
+      "sha256": "744b7e1371cf2cc5b170f3bbfba15aebccf324ab4ddd1dbc9957636d843598d4"
     },
     {
       "path": "app-android/app/src/main/java/com/community/am2r/patcher/TitleBackdrop.java",
@@ -225,13 +225,13 @@
     },
     {
       "path": "game-metadata/README.txt",
-      "size": 3843,
-      "sha256": "474c9b9c5e3068909444e8e375f1494ef486a0ce303e0813c29165997b267744"
+      "size": 3824,
+      "sha256": "45aa81237c82e09d27b0a4aa1fd36f215774da2df01ad5edaeb861fc653cf023"
     },
     {
       "path": "game-metadata/game.json",
       "size": 3050,
-      "sha256": "014bbf6d8e9f50503a5a6d252c5653acf13275a42402e36a35a1143a1822de7b"
+      "sha256": "ecb52653eaa292788bd256a68ed31e454a32a4f27ff52eb2ffc1f1d3c1b4da83"
     },
     {
       "path": "make_patch_data.py",
@@ -340,37 +340,37 @@
     {
       "path": "patch-bundle/dual/assembly.json",
       "size": 783,
-      "sha256": "9658bcd2cb585c7bd7f662a9960dee80505d7aca23d4ce48c48af5a2112904be",
+      "sha256": "1aa4a777d9a621bca833248fc4770b8639645c556dc10459d1e8b912a563958a",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/dual/droid.xdelta",
-      "size": 33124788,
-      "sha256": "497e7e51ad7cbd2806f1998c5baad24f635a3b88c446092b4fad3c0b6ef8c47b",
+      "size": 33125100,
+      "sha256": "0eb2c3ad16846cdfb48f02d99af22e8dbd4eda67345790249eb6edb3109fa8a2",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/dual/wrapper.bin",
-      "size": 289199859,
-      "sha256": "154f48267a89faf3e859255b76b7cc98ee40181297e76fd84bc7bc4aa110c56b",
+      "size": 289212147,
+      "sha256": "d1e375e4fac70b91dfffa00abab3cd408bb56e34f6a164bd618fc014d1931cf2",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/standard/assembly.json",
       "size": 780,
-      "sha256": "2722039565f9858e0c4be3cbee6dcd2b69b70314190ea8dcee2ce52776b85dcb",
+      "sha256": "14ff11f79723f965a7fd36a07dcef3a47f97f77c79113d04746d9e8bf343358a",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/standard/droid.xdelta",
       "size": 33091802,
-      "sha256": "7a231240c786af50dccd853bcb0082a53454961d7826c8e96feeb990ca951446",
+      "sha256": "f2585ba403ae1a44121ce04a44ec7ef99a070d928042986028b2abcdb97d8ae9",
       "build_from": "make_patch_data.py"
     },
     {
       "path": "patch-bundle/standard/wrapper.bin",
       "size": 288339187,
-      "sha256": "9494e725da067e8d493f14d51883d89ec013fbc56cc7e456041b31ce338770ca",
+      "sha256": "d6eea8fbea6800dbe0e86218e63b25171a305584f607043b44a43a18a0bd9612",
       "build_from": "make_patch_data.py"
     }
   ],
