@@ -133,7 +133,7 @@ def check(env, *args):
 
 def display_options(device, env, needs_gles):
     folders = library_dirs(CARD, device)
-    if device == 'flip' and 'my355' in read('/etc/os-release').lower():
+    if device == 'rg35xx-stock' or (device == 'flip' and 'my355' in read('/etc/os-release').lower()):
         folders = list(dict.fromkeys([Path('/usr/lib'), *folders]))
     sdls = library_candidates(folders, SDL_NAMES)
     if not sdls:
@@ -281,7 +281,7 @@ def run(mode, device):
         for key in ('WAYLAND_DISPLAY', 'SDL_VIDEODRIVER', 'SDL_RENDER_DRIVER', 'AM2ARM_PRESENT_DRIVER',
                     'AM2ARM_PRESENT_DISPLAY', 'SDL_VIDEO_EGL_DRIVER', 'SDL_VIDEO_GL_DRIVER', 'EGL_PLATFORM'):
             env.pop(key, None)
-        candidates = display_options(device, env, mode == 'game')
+        candidates = display_options(device, env, mode == 'game' or device == 'rg35xx-stock')
         xserver = start(command(RUNTIME/'bin/Xvfb', [env['DISPLAY'], '-screen', '0', f'{width}x{height}x24',
             '-nolisten', 'tcp', '-auth', authority, '-xkbdir', RUNTIME/'share/X11/xkb',
             '-fp', 'built-ins', '-noreset']), env, logs/(stamp+'-display.log'), RUNTIME/'bin')
@@ -296,12 +296,18 @@ def run(mode, device):
             env.update(TCL_LIBRARY=str(RUNTIME/'python/usr/share/tcltk/tcl8.6'),
                        TK_LIBRARY=str(RUNTIME/'python/usr/share/tcltk/tk8.6'),
                        AM2ARM_PRESENT_READY=str(work/'visible'))
-            for index, (sdl, driver, _, _) in enumerate(candidates):
+            for index, (sdl, driver, egl, gles) in enumerate(candidates):
                 env.update(AM2ARM_FIRMWARE_SDL=str(sdl), AM2ARM_PRESENT_DRIVER=driver)
+                providers = library_dirs(CARD, device)
+                if egl is not None:
+                    # The stock Mali framebuffer needs the same GLES provider for its window and renderer.
+                    env.update(SDL_VIDEO_EGL_DRIVER=str(egl), SDL_VIDEO_GL_DRIVER=str(gles),
+                               SDL_RENDER_DRIVER='opengles2')
+                    providers = [sdl.parent, egl.parent, gles.parent, *providers]
                 if device in KMS_PANELS:
                     env['EGL_PLATFORM'] = 'gbm'
                 logfile = logs/(stamp+f'-presentation-{index}.log')
-                view = start(python(RUNTIME/'nextui_present.py', extra=library_dirs(CARD, device)), env, logfile)
+                view = start(python(RUNTIME/'nextui_present.py', extra=providers), env, logfile)
                 try:
                     wait_ready(view, lambda: (work/'visible').is_file(), 'Installer display', timeout=8)
                     print('Installer frame submitted:', driver, sdl, flush=True)

@@ -74,7 +74,14 @@ def main():
         if api['VideoInit'](selected.encode()) < 0:
             raise RuntimeError('Firmware video failed: '+api['GetError']().decode())
         api['SetHint'](b'SDL_RENDER_SCALE_QUALITY', b'0')
-        window = api['CreateWindow'](b'AM2ARM Autopatcher', 0, 0, width, height, 0x1005)
+        window_flags = 0x1005  # fullscreen, shown, high-DPI
+        if os.environ.get('SDL_RENDER_DRIVER') == 'opengles2' and os.environ.get('SDL_VIDEO_EGL_DRIVER'):
+            set_attribute = function(sdl, 'SDL_GL_SetAttribute', integer, [integer, integer])
+            for attr, value in ((21, 4), (17, 2), (18, 0)):  # ES profile, version 2.0
+                if set_attribute(attr, value) < 0:
+                    raise RuntimeError('Installer GLES setup failed: '+api['GetError']().decode())
+            window_flags |= 0x0002  # SDL_WINDOW_OPENGL
+        window = api['CreateWindow'](b'AM2ARM Autopatcher', 0, 0, width, height, window_flags)
         if not window:
             raise RuntimeError('Installer window failed: '+api['GetError']().decode())
         renderer = api['CreateRenderer'](window, -1, 2) or api['CreateRenderer'](window, -1, 1)

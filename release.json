@@ -46,7 +46,8 @@
       "G350 AmberELEC RG351MP prerelease 20261019_1835 Standard (earlier 1.6.3 launcher)",
       "TrimUI Brick NextUI v6.15.0 Standard (earlier 1.6.3 launcher)",
       "TrimUI Brick stock menu 1.0.6 Standard (internal CrossMix 1.3.9 marker)",
-      "Miyoo Flip V2 RK3566 / MY355 BaseOS 1.3.0 Standard (community confirmation)"
+      "Miyoo Flip V2 RK3566 / MY355 BaseOS 1.3.0 Standard (community confirmation)",
+      "Anbernic RG35XX Plus, stock H700 firmware, Standard"
     ],
     "ports_editions": [
       "standard",
@@ -100,19 +101,27 @@
           480
         ],
         "status": "Community tested"
+      },
+      "rg35xx-stock": {
+        "board": "sun50iw9 / RG35xx+_P",
+        "size": [
+          640,
+          480
+        ],
+        "status": "Standard installs and starts from RA Game > PORTS on stock RG35XX Plus firmware."
       }
     },
     "compatibility": "README.md#compatibility",
     "version": "1.6.4",
     "title_version": "V1.6.4",
-    "hardware_evidence_version": "Beta 1 Standard was checked on the dArkOS G350 and the muOS Brick for original ZIP discovery, installation, gameplay output, sound, controls and direct relaunch. Other hardware rows record earlier launcher or game checks.",
+    "hardware_evidence_version": "The updated 1.6.4 launcher was checked on a stock RG35XX Plus for Standard installation and startup. Beta 1 Standard was checked on the dArkOS G350 and the muOS Brick for original ZIP discovery, installation, gameplay output, sound, controls and direct relaunch. Other hardware rows record earlier launcher or game checks.",
     "release_tag": "v1.6.4",
     "launcher": "AM2ARM Launcher",
     "original_zip_folder": "AM2ARM/",
     "source": "launcher/linux",
     "dependencies": "native/unified/menus/dependencies/README.md",
-    "download_sha256": "1db916a0661b23d02b2868f20e85b1fd3fc6fd113cb0ab1f41aa785025e86551",
-    "download_bytes": 631747228,
+    "download_sha256": "d7f3927e0f18eacec63b3dda555c62f6b00700b5ad54bc4af4568af90bcc31aa",
+    "download_bytes": 631752070,
     "edition_versions": {
       "standard": "1.6.4",
       "dual-screen": "1.6.4"

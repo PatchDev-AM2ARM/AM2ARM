@@ -10,6 +10,7 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from knulli_image import IMAGE, add_image
+from build_launcher import adapt_display_session
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -23,6 +24,10 @@ def sha256(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def display_session():
+    return adapt_display_session((ROOT / 'native/unified/runtime/nextui_session.py').read_bytes())
+
+
 def update(base, patch_root, output, inventory):
     if base.resolve() == output.resolve() or sha256(base) != BASE_SHA256:
         raise ValueError('Select the 1.6.3 Beta 1 ARM64 launcher and a separate output ZIP.')
@@ -31,6 +36,8 @@ def update(base, patch_root, output, inventory):
         'AM2ARM-READ-ME.txt': ROOT / 'launcher/linux/launcher/AM2ARM-READ-ME.txt',
         APP + 'runtime/installation.py': ROOT / 'native/unified/runtime/first_run.py',
         APP + 'runtime/first_run.py': ROOT / 'launcher/linux/launcher/first_run.py',
+        APP + 'runtime/trimui_device.py': ROOT / 'launcher/linux/launcher/trimui_device.py',
+        APP + 'runtime/nextui_present.py': ROOT / 'native/unified/runtime/nextui_present.py',
     }
     manifests = {}
     for edition, version in json.loads(editions.read_text())['editions'].items():
@@ -57,12 +64,12 @@ def update(base, patch_root, output, inventory):
             if fields[4:6] != [str(file['size']), file['sha256']]:
                 raise ValueError('Inventory differs from the patch for ' + path)
             rows[index] = row
-        texts = {INVENTORY: ('\n'.join(rows) + '\n').encode()}
+        texts = {INVENTORY: ('\n'.join(rows) + '\n').encode(),
+                 APP + 'runtime/nextui_session.py': display_session()}
         for member, before, after in (
             ('am2arm-launcher/dependencies/README.md', b'# AM2ARM 1.6.3 Linux runtime',
              b'# AM2ARM Linux runtime'),
             (APP + 'patcher/handheld_gui.py', b'AUTOPATCHER  1.6.3', b'AUTOPATCHER  1.6.4'),
-            (APP + 'runtime/nextui_session.py', b"'package': 'AM2ARM 1.6.3'", b"'package': 'AM2ARM 1.6.4'"),
             (APP + 'runtime/start.sh', b'AM2ARM 1.6.3 |', b'AM2ARM 1.6.4 |'),
         ):
             content = old.read(member)

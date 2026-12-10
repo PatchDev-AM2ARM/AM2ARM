@@ -23,7 +23,8 @@ BASE = os.environ.get("AM2ARM_BASE_ZIP")
 
 def setUpModule():
     global lookup, routes, windows, released, work
-    from build_launcher import adapt_display_session, classify_original_zip_errors, respect_completion_notice
+    from build_launcher import classify_original_zip_errors, respect_completion_notice
+    from update_launcher import display_session
     if not BASE:
         raise RuntimeError("Set AM2ARM_BASE_ZIP to the verified 1.6.3 standalone ZIP.")
     work = TemporaryDirectory()
@@ -36,7 +37,7 @@ def setUpModule():
                 (released / name).write_bytes(archive.read(entry))
         (released / "installation.py").write_bytes((released / "first_run.py").read_bytes())
         session = released / "nextui_session.py"
-        session.write_bytes(adapt_display_session(session.read_bytes()))
+        session.write_bytes(display_session())
         core = released / "patch_core.py"
         core.write_bytes(classify_original_zip_errors(core.read_bytes()))
         gui = released / "handheld_gui.py"
@@ -530,6 +531,82 @@ class PlayerFlow(LauncherArtChecks, unittest.TestCase):
             stack.enter_context(patch.object(module, "display_options", return_value=iter([(firmware_sdl, driver, egl, gles)])))
             with self.assertRaises(ReachedRunner):
                 module.run("game", device)
+
+    def test_stock_rg35xx_direct_display_matches_the_stock_board(self):
+        import nextui_session
+        import trimui_device
+
+        markers = {"/etc/os-release": "ID=ubuntu", "/proc/device-tree/model": "sun50iw9",
+                   "/mnt/vendor/oem/board.ini": "RG35xx+_P"}
+        with patch.dict(os.environ, {"AM2ARM_FRONTEND": "ports"}, clear=True), \
+                patch.object(trimui_device, "read", side_effect=lambda path: markers.get(path, "")):
+            def offline(_):
+                raise RuntimeError("No Wayland socket")
+            backend, env = routes.resolve_display("ports", {}, session=offline)
+            self.assertEqual((backend, env["AM2ARM_DEVICE_PROFILE"]), ("direct", "rg35xx-stock"))
+            self.assertEqual(trimui_device.display_size("rg35xx-stock"), (640, 480))
+            with patch.object(nextui_session, "library_candidates", return_value=[]) as candidates:
+                with self.assertRaisesRegex(RuntimeError, "firmware SDL2"):
+                    next(nextui_session.display_options("rg35xx-stock", {}, False))
+                self.assertEqual(candidates.call_args.args[0][0], Path("/usr/lib"))
+            for key, value in (("/etc/os-release", "ID=knulli"),
+                               ("/mnt/vendor/oem/board.ini", "RGcubexx"),
+                               ("/proc/device-tree/model", "sun50iw10")):
+                with self.subTest(key=key), patch.dict(markers, {key: value}):
+                    with self.assertRaisesRegex(RuntimeError, "No supported display"):
+                        routes.resolve_display("ports", {}, session=offline)
+
+    def test_picker_uses_the_graphics_provider_that_passed_the_stock_screen_probe(self):
+        import nextui_session as session
+
+        class ReachedPicker(Exception):
+            pass
+
+        multiarch = Path("/usr/lib/aarch64-linux-gnu")
+        vendor = Path("/usr/lib")
+        sdl = vendor / "libSDL2-2.0.so.0.12.0"
+        egl = vendor / "libEGL.so.1.4.0"
+        gles = vendor / "libGLESv2.so.2.1.0"
+        for device, driver, needs_gles in (("rg35xx-stock", "mali", True), ("smartpros", "KMSDRM", False)):
+            def capture(command, environment, log, cwd=None):
+                if not command[-1].endswith("/nextui_present.py"):
+                    return
+                if needs_gles:
+                    paths = command[2].split(":")
+                    self.assertLess(paths.index(str(vendor)), paths.index(str(multiarch)))
+                    self.assertEqual(environment["SDL_VIDEO_EGL_DRIVER"], str(egl))
+                    self.assertEqual(environment["SDL_VIDEO_GL_DRIVER"], str(gles))
+                    self.assertEqual(environment["SDL_RENDER_DRIVER"], "opengles2")
+                    self.assertNotIn("EGL_PLATFORM", environment)
+                else:
+                    self.assertNotIn("SDL_VIDEO_EGL_DRIVER", environment)
+                    self.assertNotIn("SDL_RENDER_DRIVER", environment)
+                    self.assertEqual(environment["EGL_PLATFORM"], "gbm")
+                raise ReachedPicker
+
+            option = (sdl, driver, egl if needs_gles else None, gles if needs_gles else None)
+            with self.subTest(device=device), patch.dict(os.environ, {"AM2ARM_DEVICE_PROFILE": device}, clear=True), \
+                    patch.object(session, "library_dirs", return_value=[multiarch, vendor]), \
+                    patch.object(session, "report"), patch.object(session, "wait_ready"), \
+                    patch.object(session, "display_options", return_value=iter([option])) as probe, \
+                    patch.object(session, "start", side_effect=capture):
+                with self.assertRaises(ReachedPicker):
+                    session.run("patcher", device)
+                self.assertEqual(probe.call_args.args[2], needs_gles)
+
+    def test_stock_rg35xx_reads_its_own_face_button_order(self):
+        import trimui_device
+
+        row = "19000000010000000100000000010000,ANBERNIC-keys,a:b0,b:b1,x:b3,y:b2,platform:Linux,"
+        keys = [114, 304, 305, 307, 308]
+        with patch.object(trimui_device, "read", return_value=row), \
+                patch.dict(os.environ, {"AM2ARM_TRIMUI_DEVICE": "rg35xx-stock"}, clear=True):
+            self.assertEqual(trimui_device.panel_mapping("rg35xx-stock"), row)
+            self.assertEqual(trimui_device.firmware_face_buttons("ANBERNIC-keys", (25, 1, 1, 256), keys),
+                             {"a": 304, "b": 305, "x": 308, "y": 307})
+            with patch.object(trimui_device, "read", return_value=""):
+                self.assertEqual(trimui_device.panel_mapping("rg35xx-stock"), "")
+                self.assertIsNone(trimui_device.firmware_face_buttons("ANBERNIC-keys", (), keys))
 
     def test_knulli_brick_uses_the_board_file_for_a_generic_a133(self):
         import trimui_device

@@ -13,6 +13,7 @@ Standard and Dual Screen 1.6.4
 
    Where to copy the extracted contents
      Stock Anbernic RG DS       Top level of ROMS after first boot
+     Stock Anbernic RG35XX Plus Games partition, alongside the Roms folder
      KNULLI                     SHARE volume > roms after first boot
      NextUI, stock TrimUI,      Top level of the games card
        spruceOS
@@ -44,6 +45,21 @@ Standard and Dual Screen 1.6.4
 If the entry is missing on ROCKNIX, check that ports/AM2ARM.sh and
 am2arm-launcher/launch.sh are in the same game library, then open Start >
 Game Settings > Update Gamelists.
+
+On the stock Anbernic RG35XX Plus, open RA Game > PORTS > AM2ARM for
+installation and play, then choose Standard on first launch. Select TF1
+or TF2 if prompted. On the games partition you should see these files.
+
+  AM2ARM/AM2R_11.zip
+  am2arm-launcher/launch.sh
+  Roms/PORTS/AM2ARM.sh
+
+On a case-sensitive card, copy roms/ports/AM2ARM.sh from the archive
+into Roms/PORTS/. Keep 3 GB free on the games partition after copying.
+A second games card is an option when the first card's partition is small.
+To update the launcher, merge its files into the same location. Keep your
+original ZIP and saves in place. Other stock H700 models with Roms/PORTS
+use the same folder layout and still need their own display checks.
 
 The launcher includes the display files for the TrimUI Brick. The launcher
 ZIP and your own Windows AM2R 1.1 ZIP are enough for offline installation.

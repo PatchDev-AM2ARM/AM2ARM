@@ -8,7 +8,8 @@ import struct
 from compat_display import AMBERELEC_PANELS, identify, read
 
 DISPLAY_SIZES = {'brick': (1024, 768), 'smartpro': (1280, 720), 'smartpros': (1280, 720),
-                 'flip': (640, 480), 'g350': (640, 480), 'rg351p': (480, 320)}
+                 'flip': (640, 480), 'g350': (640, 480), 'rg351p': (480, 320),
+                 'rg35xx-stock': (640, 480)}
 
 
 def display_size(device=None):
@@ -71,6 +72,11 @@ def muos_mapping():
 
 def panel_mapping(device, darkos_database=Path('/opt/inttools/gamecontrollerdb.txt')):
     from nextui_controls import evdev_mapping
+    if device == 'rg35xx-stock':
+        for row in read('/mnt/mod/ctrl/configs/gamecontrollerdb.txt').splitlines():
+            if row.startswith('19000000010000000100000000010000,ANBERNIC-keys,') and 'platform:Linux' in row.split(','):
+                return row
+        return ''
     if device == 'g350' and darkos_g350(read('/proc/device-tree/model'), read('/etc/os-release')):
         return evdev_mapping(device, database=darkos_database)
     return evdev_mapping(device)
@@ -78,9 +84,16 @@ def panel_mapping(device, darkos_database=Path('/opt/inttools/gamecontrollerdb.t
 
 def firmware_face_buttons(name, ids, keys, paths=None):
     from nextui_controls import firmware_face_buttons as original_faces
+    mapping = ''
     if name == 'muOS-Keys' and muos_brick_board(read('/proc/device-tree/model'), read('/etc/os-release')):
-        record = dict(field.split(':', 1) for field in muos_mapping().split(',') if ':' in field)
+        mapping = muos_mapping()
         order = sorted(keys)
+    elif name == 'ANBERNIC-keys' and os.environ.get('AM2ARM_TRIMUI_DEVICE') == 'rg35xx-stock':
+        from nextui_controls import button_order
+        mapping = panel_mapping('rg35xx-stock')
+        order = button_order(keys)
+    if mapping:
+        record = dict(field.split(':', 1) for field in mapping.split(',') if ':' in field)
         faces = {}
         for face in ('a', 'b', 'x', 'y'):
             button = re.fullmatch(r'b([0-9]{1,3})', record.get(face, ''))
@@ -150,6 +163,9 @@ def current_device():
     if frontend == 'tg5040':
         frontend = os.environ.get('DEVICE', '')
     release = read('/etc/os-release')
+    if (menu == 'ports' and model == 'sun50iw9' and 'ID=ubuntu' in release.splitlines()
+            and read('/mnt/vendor/oem/board.ini') == 'RG35xx+_P'):
+        return 'rg35xx-stock'
     if knulli_brick_board(model, release) or muos_brick_board(model, release):
         frontend = 'brick'
     try:

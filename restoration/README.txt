@@ -1,6 +1,22 @@
 AM2ARM 1.6.4 source restoration
 
-Use Project Restore Tool 0.3.0 and this checkout's six-project catalog on
+Portable Project Restore Tool
+
+Download PRT 0.3.0 for your development PC. SUPPORTED-RELEASES.txt in the
+portable package should list catalog revision 2026-12-10.
+https://github.com/PatchDev-AM2ARM/AM2R-Project-Restore-Tool/releases/tag/v0.3.0
+
+Extract the complete AM2ARM repository from GitHub's Code > Download ZIP.
+Open PRT and select your own original Windows AM2R 1.1 ZIP. For the source
+folder, select game/android/standard, game/android/dual-screen,
+game/linux/standard, game/linux/dual-screen, autopatcher/android or
+autopatcher/linux inside the extracted repository. The selected folder
+contains asset-inputs.json. Choose Restore project assets. The portable
+downloads include the matching asset patches.
+
+Python command line
+
+Use the Python tool and this checkout's six-project catalog on
 a development PC with Python 3.11 or newer and xdelta3 on PATH. Keep your
 original Windows AM2R 1.1 ZIP and the unchanged v1.6.1 patch pack together
 with a copy of the source for future offline use. Get the pack at
@@ -21,8 +37,7 @@ projects.json. It writes the matching game and patcher deltas, manifests
 and PRT catalog into the ignored restoration/bundle directory. Re-running
 the same command preserves a valid bundle. Use --output for another folder.
 
-The PRT program and catalog format match the 0.3.0 release. Its November
-2026 standalone catalog covers older source releases. A portable PRT 0.3.0
+The PRT program and catalog format match the 0.3.0 release. A portable PRT 0.3.0
 can use this freshly prepared bundle with --bundle in its command line.
 The original donor and the two deltas are used only on the developer's PC.
 Successful restoration reports the expected media hashes. Build generated

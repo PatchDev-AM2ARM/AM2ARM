@@ -1,6 +1,6 @@
 # Building from the 1.6.4 source
 
-Select tag **v1.6.4** in the repository and choose **Code → Download ZIP**, or clone that tag with Git. Extract or open the folder containing `game`, `autopatcher` and `restoration`. Run the commands below from that folder.
+For the four game projects, select tag **v1.6.4**. For the Linux launcher with RG35XX Plus support, select the source revision linked in the [1.6.4 release notes](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/tag/v1.6.4). Choose **Code → Download ZIP** or check out that revision with Git. Run the commands below from the folder containing `game`, `autopatcher` and `restoration`.
 
 All four game projects build as 1.6.4. The RG DDS display profile is part of the two Dual Screen projects.
 
@@ -17,6 +17,15 @@ All four game projects build as 1.6.4. The RG DDS display profile is part of the
 The 1.6.4 launcher packages both edition patches with the runtime from the verified 1.6.3 Beta 1 launcher. [Build and test the Linux launcher](../launcher/linux/README.md)
 
 ## Restore the missing project inputs
+
+On a Windows or Linux x86-64 development PC, the portable **AM2R Project Restore Tool (PRT) 0.3.0** includes its decoder and media patches. Check that its `SUPPORTED-RELEASES.txt` lists catalog revision **2026-12-10**. [Download PRT](https://github.com/PatchDev-AM2ARM/AM2R-Project-Restore-Tool/releases/tag/v0.3.0)
+
+1. Choose **Code → Download ZIP** on the selected AM2ARM source revision and extract the entire archive. Use a writable folder on NTFS, ext4 or Btrfs.
+2. Open PRT. Under **Original AM2R 1.1 ZIP**, select your own original Windows 1.1 ZIP and leave it zipped.
+3. Under **Extracted source folder**, open the extracted repository and select **one** project folder containing `asset-inputs.json`. For the four games, use `game/android/standard`, `game/android/dual-screen`, `game/linux/standard` or `game/linux/dual-screen`. For Autopatcher interface media, use `autopatcher/android` or `autopatcher/linux`.
+4. Choose **Restore project assets**. Open the corresponding entry point in the table above. For example, the Linux Standard project is `game/linux/standard/AM2RStandardLinux.yyp`.
+
+### Using the Python tool in this checkout
 
 Install Python 3.11 or newer and xdelta3 on your development computer. Keep your own original Windows `AM2R_11.zip` and the **AM2ARM-Source-Restore-1.6.1.zip** download. The matching catalog is in this checkout. It reuses the same binary patches as 1.6.1. Place the checkout on a filesystem that supports hard links, such as NTFS or ext4. Once you have those inputs, the following commands work offline. [Download the matching patch pack from v1.6.1](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.1/AM2ARM-Source-Restore-1.6.1.zip).
 

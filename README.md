@@ -22,6 +22,8 @@ Dual Screen adds an **Anbernic RG DDS** profile on Android and ARM Linux. Choose
 
 The RG DDS profile has been checked in emulation. Physical testing is pending. Standard 1.6.4 carries forward the existing single-screen gameplay. [Compatibility](#compatibility)
 
+The updated Linux launcher supports installing and playing Standard on the Anbernic RG35XX Plus with stock firmware. [RG35XX Plus setup](#stock-anbernic-h700)
+
 ## Install on Android
 
 The Autopatcher requires **Android 10 or newer on an ARM64 device**.
@@ -59,6 +61,7 @@ You need the **AM2ARM Launcher ZIP**, your own original **Windows AM2R 1.1 ZIP**
 | Firmware | Copy the extracted contents here | Open AM2ARM from |
 | --- | --- | --- |
 | Stock Anbernic RG DS Linux | Top of **ROMS**, after the first boot | Ports |
+| Stock Anbernic RG35XX Plus | Games partition, alongside `Roms` | RA Game → PORTS ([stock setup](#stock-anbernic-h700)) |
 | ROCKNIX | `games-internal/roms` on the system card, `roms` on a separate games card, or the `games-roms` network share | Ports |
 | AmberELEC | Top of **GAMES**, after the first boot | Ports |
 | dArkOS (BATLEXP G350) | Top of **EASYROMS**, after first boot | Ports |
@@ -72,6 +75,22 @@ On the tested muOS exFAT card, copying the archive contents is sufficient. On a 
 For example, the KNULLI card should contain `SHARE/roms/AM2ARM/AM2R_11.zip` and `SHARE/roms/ports/AM2ARM.sh`. On ROCKNIX, check that `ports/AM2ARM.sh` and `am2arm-launcher/launch.sh` are in the same game library. Refresh **Start → Game Settings → Update Gamelists** if the entry is missing.
 
 **Standard** uses one screen. **Dual Screen** needs two usable outputs and touch for the map. A single-output display driver offers **Install Dual Screen** for use on another setup. Choose **Standard** to install and play locally.
+
+### Stock Anbernic H700
+
+1. Open the games partition on TF1 or TF2. Find the folder named `Roms`. At the same level as that folder, copy the contents of the extracted launcher ZIP and merge the folders. A card reader works offline.
+2. Put your original Windows game ZIP in the top-level `AM2ARM` folder and leave it zipped. Check that you can find all three files at the paths shown below.
+
+   ```text
+   AM2ARM/AM2R_11.zip
+   am2arm-launcher/launch.sh
+   Roms/PORTS/AM2ARM.sh
+   ```
+
+   On a case-sensitive filesystem, copy the archive’s `roms/ports/AM2ARM.sh` into the existing `Roms/PORTS/` folder. Leave 3 GB free on this partition after copying. Some stock images give TF1 a small games partition even on a large card. A TF2 games card with enough free space also works for placing the files.
+3. On the handheld, open **RA Game**, select the card you used if prompted, then open **PORTS → AM2ARM**. Use this same entry for the first installation and to play afterward. [Stock firmware menu instructions](https://github.com/cbepx-me/Anbernic-H700-RG-xx-StockOS-Modification/releases/tag/20260429)
+
+Choose **Standard** on the RG35XX Plus. If you already put the original ZIP on the card, merge the updated launcher files into the same location. You can keep the ZIP and your saves in place. Other stock H700 models with `Roms/PORTS` use this folder layout and still need their own display checks.
 
 ### USB transfer without removing the card
 
@@ -115,6 +134,7 @@ The RG DDS rows describe the 1.6.4 emulator checks. The physical-device rows rec
 | Android | Original RG DS, stock Android / GammaOS | Dual Screen; demanding scenes can slow down |
 | Android | Retroid Pocket Nova + Retroid Dual Screen Add-on | Community-tested with the Retroid profile |
 | Linux | Original RG DS, stock Linux 1.1-261008 | Fresh installation, Standard and Dual Screen, controls, sound, touch and Standard vibration |
+| Linux | Anbernic RG35XX Plus, stock H700 firmware | Standard installs and starts from RA Game → PORTS |
 | Linux | RG DS, ROCKNIX 20261101 | Installer and Standard; Dual Screen on this firmware unverified |
 | Linux | BATLEXP G350, ROCKNIX | Installer, Standard, save transfer and aspect-ratio checks |
 | Linux | BATLEXP G350, dArkOS v11172026 | Beta 1, fresh offline Standard installation and direct relaunch from Ports |
@@ -138,7 +158,7 @@ their tested firmware and features.
 Supported Ports firmware can use an existing Wayland session. The supported
 direct-display profiles use the handheld's own graphics libraries. Keep the
 device's graphics drivers and firmware in place. Stock G350 BATLEXPOS is
-outside the supported setups in this release. R36S, RG DS Plus and newer
+outside the supported setups in this release. R36S, RG DS Plus and other
 ARM64 RG35XX variants still need their own firmware checks. The original
 Cortex-A9 RG35XX runs 32-bit ARM and cannot run this ARM64 package.
 On AmberELEC, the G350 and RG351P can select the firmware's KMSDRM display
@@ -216,14 +236,14 @@ The desktop game does not read these sync ZIPs; use portable backups with it.
 
 ## Development
 
-The editable GameMaker projects live in this repository. Clone it or use **Code → Download ZIP**. To work on the exact 1.6.4 release, select the **v1.6.4** tag first.
+The editable GameMaker projects live in this repository. Clone it or use **Code → Download ZIP** and extract the archive. The **v1.6.4** tag contains all four game projects. For the Linux launcher with RG35XX Plus support, use the source revision linked in the [1.6.4 release notes](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/tag/v1.6.4).
 
 | Platform | Standard | Dual Screen |
 | --- | --- | --- |
 | Android | [Standard project](game/android/standard) | [Dual Screen project](game/android/dual-screen) |
 | ARM Linux | [Standard project](game/linux/standard) | [Dual Screen project](game/linux/dual-screen) |
 
-The [Autopatchers](autopatcher), [Linux launcher](launcher/linux) and [native Linux integration](native/linux) are in the same checkout. To open a game project with its original media, follow the restore steps using your own AM2R 1.1 ZIP. [Source, restoration and build guide](docs/README.md)
+In Project Restore Tool 0.3.0 with the December 2026 catalog, choose your own original Windows AM2R 1.1 ZIP and one of the project folders above. Each contains `asset-inputs.json`. Choose **Restore project assets** to restore the media. The same checkout includes the Autopatchers, Linux launcher and native Linux integration. [Source, restoration and build guide](docs/README.md)
 
 ## Support and credits
 
