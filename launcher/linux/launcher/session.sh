@@ -50,13 +50,23 @@ bundled_python() {
 }
 if [ "$mode" = auto ]; then
     export AM2ARM_FIRST_RUN=1
+    unset AM2ARM_RESET_PROMPT
     target=
     if [ "${1:-}" = --setup ]; then
         shift
         bundled_python "$rt/first_run.py" setup
     else
-        target=$(bundled_python "$rt/first_run.py" resume)
+        if [ "${AM2ARM_RESUME+x}" = x ]; then
+            target=$AM2ARM_RESUME
+        else
+            target=$(bundled_python "$rt/first_run.py" resume)
+        fi
+        if [ "$target" = reset ]; then
+            export AM2ARM_RESET_PROMPT=1
+            target=
+        fi
     fi
+    unset AM2ARM_RESUME
     if [ -z "$target" ]; then
         echo 'Opening the edition menu.'
         AM2ARM_SINGLE_SCREEN=$(bundled_python "$rt/first_run.py" screens "$backend")
@@ -72,6 +82,7 @@ if [ "$mode" = auto ]; then
         echo 'Opening the last played edition.'
     fi
     export AM2ARM_PLAY_DIR="$target"
+    unset AM2ARM_RESET_PROMPT
     mode=game
 fi
 if [ "$backend" = direct ]; then
@@ -90,7 +101,14 @@ if [ "$backend" = direct ]; then
     exit "$status"
 elif [ "$mode" = game ]; then
     # The Ports game launcher uses the firmware's python3.
-    unset PYTHONPATH PYTHONHOME
+    unset PYTHONPATH PYTHONHOME PYTHONPYCACHEPREFIX
+    export PYTHONDONTWRITEBYTECODE=1
+    unset AM2ARM_PROGRAM_CACHE
+    cache="$card/AM2ARM-data/graphics-cache"
+    if [ ! -e "$card/AM2ARM-data/disable-startup-cache.txt" ] &&
+       [ ! -L "$cache" ] && mkdir -p "$cache" 2>/dev/null; then
+        export AM2ARM_PROGRAM_CACHE="$cache"
+    fi
     exec /bin/sh "${AM2ARM_PLAY_DIR:-${AM2ARM_PORTS_DIR:?}/AM2ARM Standard}/launch.sh" "$@"
 fi
 exec /bin/sh "$app/patcher/launch.sh" --output "${AM2ARM_PORTS_DIR:-$card/ports}" "$@"

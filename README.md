@@ -1,6 +1,6 @@
 # AM2ARM
 
-**AM2ARM 1.6.4 includes Standard and Dual Screen for both ARM64 Android and Linux.**
+**AM2ARM 1.6.5 includes Standard and Dual Screen for both ARM64 Android and Linux.**
 Choose either edition in your platform’s installer and supply your own original
 Windows **AM2R 1.1 ZIP**. Standard plays on one screen. Dual Screen puts gameplay
 above the interactive map on supported two-screen devices.
@@ -11,18 +11,18 @@ AM2ARM is based on **AM2R Community Updates 1.5.5**.
 
 | Platform | Download |
 | --- | --- |
-| ARM64 Linux handhelds | [AM2ARM Launcher 1.6.4 (ZIP)](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.4/AM2ARM-Launcher-1.6.4-linux-arm64.zip) |
-| ARM64 Android | [AM2ARM Autopatcher 1.6.4 (APK)](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.4/AM2ARM-Autopatcher-1.6.4.apk) |
+| ARM64 Linux handhelds | [AM2ARM Launcher 1.6.5 (ZIP)](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.5/AM2ARM-Launcher-1.6.5-linux-arm64.zip) |
+| ARM64 Android | [AM2ARM Autopatcher 1.6.5 (APK)](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.5/AM2ARM-Autopatcher-1.6.5.apk) |
 
-Both downloads rebuild the selected edition locally from your own original Windows AM2R 1.1 ZIP. Linux setup works offline with physical buttons. The Dual Screen map uses touch. [Linux instructions](#install-on-linux) · [Android instructions](#install-on-android) · [SHA-256 checksums](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.4/SHA256SUMS) · [All releases](https://github.com/PatchDev-AM2ARM/AM2ARM/releases)
+Both downloads rebuild the selected edition locally from your own original Windows AM2R 1.1 ZIP. Linux setup works offline with physical buttons. The Dual Screen map uses touch. [Linux instructions](#install-on-linux) · [Android instructions](#install-on-android) · [SHA-256 checksums](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/download/v1.6.5/SHA256SUMS) · [All releases](https://github.com/PatchDev-AM2ARM/AM2ARM/releases)
 
-## What's new in 1.6.4
+## What's new in 1.6.5
 
-Dual Screen adds an **Anbernic RG DDS** profile on Android and ARM Linux. Choose **RG DDS** during setup or under **Options → Display → Device Profile**. Gameplay fills the 1200 × 720 upper screen in 5:3. The 960 × 720 lower screen shows the map, HUD and touch menus in 4:3. Display Options also offers 4:3 gameplay and **Swap Displays**. [Anbernic screen specifications](https://anbernic.com/products/rg-dds)
+Both editions skip offscreen water tiles and avoid unnecessary tile checks. Standard groups bubble graphics together and frees unused lighting and timer surfaces. In Nano, underwater vents in Standard release fewer bubbles.
 
-The RG DDS profile has been checked in emulation. Physical testing is pending. Standard 1.6.4 carries forward the existing single-screen gameplay. [Compatibility](#compatibility)
+The Linux Launcher recognizes the **TrimUI Brick Pro on NextUI** and does less work when reopening a game. On compatible Mali-G handhelds running Wayland, the game also reuses graphics programs compiled on the first launch.
 
-The updated Linux launcher supports installing and playing Standard on the Anbernic RG35XX Plus with stock firmware. [RG35XX Plus setup](#stock-anbernic-h700)
+On Linux, you can recover if **Compatibility Mode** or a controller setting leaves you unable to use the menus. Hold **D-pad Down** while opening AM2ARM, release it at the prompt and choose **Yes**. This resets all settings for the selected edition and keeps your saves and unlocks.
 
 ## Install on Android
 
@@ -57,6 +57,8 @@ You need the **AM2ARM Launcher ZIP**, your own original **Windows AM2R 1.1 ZIP**
 2. Copy the **contents of the folder containing the readme** into the game library below. Merge the folders when prompted. Use a card reader or [USB file transfer](#usb-transfer-without-removing-the-card). On a two-card handheld, use the games card.
 3. Open **AM2ARM** from the handheld menu. Use the D-pad to highlight an edition and press **A**. **Install** checks your ZIP, installs the edition and starts it on a supported display. **Play** opens a complete edition already on the card. If the picker opens, select your original with **A** or press **B** to return.
 4. Next time, open **AM2ARM** to go straight into the last edition you played. To switch editions, hold **D-pad Up** as the launcher opens. Removing `AM2ARM-data/edition.txt` also reopens the menu. Keep your original ZIP for repairs or to add the other edition.
+
+To recover from unusable controls or reset other game options, hold **D-pad Down** as AM2ARM opens and release it at the prompt. Choose **Yes** to restore the selected edition’s defaults and play. **No** or **B** continues with your settings. Your save slots and unlocks are kept.
 
 | Firmware | Copy the extracted contents here | Open AM2ARM from |
 | --- | --- | --- |
@@ -123,7 +125,9 @@ For startup problems, include your handheld, firmware version, edition, and the 
 
 ## Compatibility
 
-The RG DDS rows describe the 1.6.4 emulator checks. The physical-device rows record earlier game and launcher checks on the firmware shown.
+For **Anbernic RG DDS** on Android and ARM Linux, choose **RG DDS** during setup or under **Options → Display → Device Profile**. Gameplay fills the 1200 × 720 upper screen in 5:3. The 960 × 720 lower screen shows the map, HUD and touch menus in 4:3. Display Options also offers 4:3 gameplay and **Swap Displays**. Physical testing is pending. [Anbernic screen specifications](https://anbernic.com/products/rg-dds)
+
+The RG DDS rows describe the 1.6.4 emulator checks. The physical-device rows include checks from earlier releases on the firmware shown.
 
 | Platform | Device / setup | Verified scope |
 | --- | --- | --- |
@@ -136,7 +140,7 @@ The RG DDS rows describe the 1.6.4 emulator checks. The physical-device rows rec
 | Linux | Original RG DS, stock Linux 1.1-261008 | Fresh installation, Standard and Dual Screen, controls, sound, touch and Standard vibration |
 | Linux | Anbernic RG35XX Plus, stock H700 firmware | Standard installs and starts from RA Game → PORTS |
 | Linux | RG DS, ROCKNIX 20261101 | Installer and Standard; Dual Screen on this firmware unverified |
-| Linux | BATLEXP G350, ROCKNIX | Installer, Standard, save transfer and aspect-ratio checks |
+| Linux | BATLEXP G350, ROCKNIX | Standard installation and repeat startup in 1.6.5. Earlier checks cover save transfer and aspect ratios |
 | Linux | BATLEXP G350, dArkOS v11172026 | Beta 1, fresh offline Standard installation and direct relaunch from Ports |
 | Linux | BATLEXP G350, AmberELEC RG351MP prerelease 20261019_1835 | Earlier launcher, automatic ZIP detection, Standard installation, controls and relaunch from Ports |
 | Linux | TrimUI Brick, KNULLI | Standard first install, title music, printed face and shoulder buttons, exit to Ports and relaunch during launcher development |
@@ -148,7 +152,11 @@ The RG DDS rows describe the 1.6.4 emulator checks. The physical-device rows rec
 **TrimUI Smart Pro S** uses a separate TG5050 profile. Standard gameplay was
 reported on spruceOS at 3× and 16:9. The latest display and exit changes
 await a hardware check. The **original Smart Pro** has a separate TG5040 profile and also awaits hardware
-confirmation. Brick Pro and the 32-bit Miyoo Mini Flip use different hardware.
+confirmation. The 32-bit Miyoo Mini Flip cannot run the ARM64 package.
+
+**TrimUI Brick Pro on NextUI** uses the 1024×768 Brick display profile. Open **Tools → AM2ARM** and select **Standard**. The launcher recognizes the TG4040 board and NextUI’s Brick Pro identifier. Physical confirmation is pending.
+
+The first launch can take longer while the game prepares graphics. For troubleshooting, create an empty file named `AM2ARM-data/disable-startup-cache.txt` on the games card and reopen AM2ARM. Remove the file to enable caching again. Keep your saves and installed game in place.
 
 The stock Brick check used the stock menu on a Brick with a CrossMix 1.3.9
 marker. Damage vibration was verified there. A physical NextUI vibration check
@@ -236,14 +244,14 @@ The desktop game does not read these sync ZIPs; use portable backups with it.
 
 ## Development
 
-The editable GameMaker projects live in this repository. Clone it or use **Code → Download ZIP** and extract the archive. The **v1.6.4** tag contains all four game projects. For the Linux launcher with RG35XX Plus support, use the source revision linked in the [1.6.4 release notes](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/tag/v1.6.4).
+The editable GameMaker projects live in this repository. Clone it or use **Code → Download ZIP** and extract the archive. The **v1.6.5** tag contains the four game projects, Android Autopatcher, Linux launcher and native Linux integration.
 
 | Platform | Standard | Dual Screen |
 | --- | --- | --- |
 | Android | [Standard project](game/android/standard) | [Dual Screen project](game/android/dual-screen) |
 | ARM Linux | [Standard project](game/linux/standard) | [Dual Screen project](game/linux/dual-screen) |
 
-In Project Restore Tool 0.3.0 with the December 2026 catalog, choose your own original Windows AM2R 1.1 ZIP and one of the project folders above. Each contains `asset-inputs.json`. Choose **Restore project assets** to restore the media. The same checkout includes the Autopatchers, Linux launcher and native Linux integration. [Source, restoration and build guide](docs/README.md)
+Restore the media for the project you want to edit with your original Windows AM2R 1.1 ZIP and the restoration tools in this checkout. [Source, restoration and build guide](docs/README.md)
 
 ## Support and credits
 

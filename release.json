@@ -1,10 +1,10 @@
 {
   "product": "AM2ARM",
-  "version": "1.6.4",
-  "title_version": "V1.6.4",
+  "version": "1.6.5",
+  "title_version": "V1.6.5",
   "base_game": "AM2R Community Updates 1.5.5",
   "repository": "https://github.com/PatchDev-AM2ARM/AM2ARM",
-  "release_tag": "v1.6.4",
+  "release_tag": "v1.6.5",
   "channel": "prerelease",
   "platforms": [
     "android-arm64",
@@ -15,27 +15,27 @@
     "dual-screen"
   ],
   "android": {
-    "game_version_code": 1005019,
-    "patcher_version_code": 23,
+    "game_version_code": 1005020,
+    "patcher_version_code": 24,
     "standard_package": "com.community.am2r",
     "dual_package": "com.community.am2rdual",
-    "version": "1.6.4",
-    "title_version": "V1.6.4",
-    "release_tag": "v1.6.4",
+    "version": "1.6.5",
+    "title_version": "V1.6.5",
+    "release_tag": "v1.6.5",
     "edition_versions": {
-      "standard": "1.6.4",
-      "dual-screen": "1.6.4"
+      "standard": "1.6.5",
+      "dual-screen": "1.6.5"
     },
-    "download": "AM2ARM-Autopatcher-1.6.4.apk",
-    "download_bytes": 645014768,
-    "download_sha256": "c00f968f5b0f23796c4f61be3ba22370c6910c6f50f8bae1af45e10b30a50f82",
+    "download": "AM2ARM-Autopatcher-1.6.5.apk",
+    "download_bytes": 645019056,
+    "download_sha256": "0cd6c1b5bac4fe176a2e07e02c85af70b3152f1143654585e20f30eb0c02ca22",
     "edition_game_version_codes": {
-      "standard": 1005019,
-      "dual-screen": 1005019
+      "standard": 1005020,
+      "dual-screen": 1005020
     }
   },
   "linux": {
-    "download": "AM2ARM-Launcher-1.6.4-linux-arm64.zip",
+    "download": "AM2ARM-Launcher-1.6.5-linux-arm64.zip",
     "verified_platforms": [
       "BATLEXP G350 dArkOS v11172026 Standard (launcher Beta 1)",
       "TrimUI Brick muOS 2606.0 Andromeda exFAT Standard (launcher Beta 1)",
@@ -76,7 +76,8 @@
           1024,
           768
         ],
-        "status": "Standard checked on muOS 2606.0 Andromeda with exFAT. Earlier game or launcher checks cover stock, NextUI and KNULLI."
+        "status": "Standard checked on muOS 2606.0 Andromeda with exFAT. Earlier game or launcher checks cover stock, NextUI and KNULLI.",
+        "nextui_brick_pro": "TG4040 or brickpro on sun50iw10. ARM64 profile check passed. Physical confirmation pending."
       },
       "smartpro": {
         "board": "TG5040",
@@ -112,19 +113,19 @@
       }
     },
     "compatibility": "README.md#compatibility",
-    "version": "1.6.4",
-    "title_version": "V1.6.4",
-    "hardware_evidence_version": "The updated 1.6.4 launcher was checked on a stock RG35XX Plus for Standard installation and startup. Beta 1 Standard was checked on the dArkOS G350 and the muOS Brick for original ZIP discovery, installation, gameplay output, sound, controls and direct relaunch. Other hardware rows record earlier launcher or game checks.",
-    "release_tag": "v1.6.4",
+    "version": "1.6.5",
+    "title_version": "V1.6.5",
+    "hardware_evidence_version": "1.6.5 Standard installation and repeat startup on G350 ROCKNIX. The updated 1.6.4 launcher was checked on a stock RG35XX Plus. Beta 1 Standard was checked on the dArkOS G350 and the muOS Brick for original ZIP discovery, installation, gameplay output, sound, controls and direct relaunch. Other hardware rows record earlier launcher or game checks.",
+    "release_tag": "v1.6.5",
     "launcher": "AM2ARM Launcher",
     "original_zip_folder": "AM2ARM/",
     "source": "launcher/linux",
     "dependencies": "native/unified/menus/dependencies/README.md",
-    "download_sha256": "d7f3927e0f18eacec63b3dda555c62f6b00700b5ad54bc4af4568af90bcc31aa",
-    "download_bytes": 631752070,
+    "download_sha256": "37b9d6b5777cf09423f45e2ec726e0c8375a688beba33ae694c514dada376c17",
+    "download_bytes": 631757625,
     "edition_versions": {
-      "standard": "1.6.4",
-      "dual-screen": "1.6.4"
+      "standard": "1.6.5",
+      "dual-screen": "1.6.5"
     }
   },
   "original_input": "Original Windows AM2R 1.1 ZIP",

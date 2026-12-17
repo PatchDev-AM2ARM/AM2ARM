@@ -1,5 +1,5 @@
 AM2ARM Launcher for ARM64 Linux
-Standard and Dual Screen 1.6.4
+Standard and Dual Screen 1.6.5
 
 1. Extract the launcher ZIP on your computer. Open the AM2ARM folder
    beside this readme and put your own Windows AM2R 1.1 ZIP inside it.
@@ -41,6 +41,11 @@ Standard and Dual Screen 1.6.4
    To switch editions, hold D-pad Up as AM2ARM opens. You can also
    remove AM2ARM-data/edition.txt from the card to reopen the menu.
    Keep your original ZIP for repairs or to install the other edition.
+   To reset the edition you play, hold D-pad Down as AM2ARM opens and
+   release it at the prompt. Choose Yes to restore all game settings
+   to their defaults and play. No or B continues with your settings.
+   Your saves and unlocks are kept. If new bindings leave you unable
+   to navigate, this shortcut still works from the handheld menu.
 
 If the entry is missing on ROCKNIX, check that ports/AM2ARM.sh and
 am2arm-launcher/launch.sh are in the same game library, then open Start >
@@ -61,9 +66,14 @@ To update the launcher, merge its files into the same location. Keep your
 original ZIP and saves in place. Other stock H700 models with Roms/PORTS
 use the same folder layout and still need their own display checks.
 
-The launcher includes the display files for the TrimUI Brick. The launcher
+On NextUI, the TrimUI Brick and Brick Pro use Tools > AM2ARM. Choose
+Standard. The launcher includes the display files for both. The launcher
 ZIP and your own Windows AM2R 1.1 ZIP are enough for offline installation.
 If a display file is missing or damaged, extract the launcher ZIP again.
+
+The first start can take longer. If a repeat launch fails, create an empty
+AM2ARM-data/disable-startup-cache.txt and open AM2ARM again. Remove this
+file to turn caching back on. Keep the installed game and your saves.
 
 New installs and your edition choice are in AM2ARM-data. A complete installation of the selected version opens directly.
 To update an earlier installation, keep the original AM2R 1.1 ZIP on the card

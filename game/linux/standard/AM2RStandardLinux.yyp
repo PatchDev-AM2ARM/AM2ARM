@@ -32410,6 +32410,23 @@
       "resourceType": "GMTextureGroup",
       "resourceVersion": "2.0",
       "targets": 9223372036854775807
+    },
+    {
+      "$GMTextureGroup": "",
+      "%Name": "WaterBubbles",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "qoi",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": false,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "name": "WaterBubbles",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0",
+      "targets": -1
     }
   ]
 }

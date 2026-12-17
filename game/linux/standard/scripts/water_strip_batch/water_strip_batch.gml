@@ -18,15 +18,16 @@ function water_mesh_quad(_top, _height, _dest_y, _row, _width, _sw, _sh) {
     water_mesh_vertex(0, _dest_y, 0, _v0, _row);
 }
 function water_draw_batch(_x, _y, _width, _height_top) {
-    var _cheap=global.nano_enabled;
-    var _shader=_cheap ? shNanoWater : shWaterStrips;
-    if (!shader_is_compiled(_shader) || shader_current() != -1 || y_bottom <= 0) return false;
+    if (shader_current() != -1 || y_bottom <= 0) return false;
+    var _gpu_wave = (global.watertype == 0 || global.nano_enabled) && shader_is_compiled(shNanoWater);
+    var _shader = _gpu_wave ? shNanoWater : shWaterStrips;
+    if (!_gpu_wave && !shader_is_compiled(shWaterStrips)) return false;
     // At the bottom edge the visible water height is zero. Let the existing
     // strip path handle that no-op instead of freezing an empty vertex buffer.
     if (_height_top <= 0) return false;
     // Geometry can be shared across modes, but uniform handles belong to a shader.
     if (water_uniform_shader != _shader) {
-        water_wave_uniform = shader_get_uniform(_shader, _cheap ? "uWave" : "uOffsets");
+        water_wave_uniform = shader_get_uniform(_shader, _gpu_wave ? "uWave" : "uOffsets");
         water_offset_uniform = shader_get_uniform(_shader, "uOffset");
         water_uniform_shader = _shader;
     }
@@ -57,7 +58,7 @@ function water_draw_batch(_x, _y, _width, _height_top) {
         water_mesh_height=_height;water_mesh_top=y_top;water_mesh_bottom=y_bottom;
         water_mesh_width=_width;water_mesh_sw=_sw;water_mesh_sh=_sh;water_mesh_tail=_tail;
     }
-    if (_cheap) {
+    if (_gpu_wave) {
         // Preserve observable loop state while evaluating wave offsets on the GPU.
         yy=ceil(240/_height)*_height;
         xx=AMP*sin(THETA+FREQ*(yy-_height)/y_bottom);

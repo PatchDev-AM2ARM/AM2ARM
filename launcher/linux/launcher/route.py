@@ -48,13 +48,25 @@ def resolve_display(frontend, env, session=wayland_environment, device=current_d
     return "direct", dict(env, AM2ARM_DEVICE_PROFILE=profile)
 
 
+def session_environment(backend, env, args):
+    """Use the current interpreter to check the D-pad and the installed edition."""
+    selected = dict(env, AM2ARM_DISPLAY_PATH=backend)
+    selected.pop("AM2ARM_RESUME", None)
+    if args[:1] == ["auto"] and args[1:2] != ["--setup"]:
+        from first_run import Library, initial_target
+        target = initial_target(Library.from_environment(), selected, resume=True)
+        selected["AM2ARM_RESUME"] = str(target or "")
+    return selected
+
+
 if __name__ == "__main__":
     try:
         backend, env = resolve_display(os.environ["AM2ARM_FRONTEND"], os.environ)
         if len(sys.argv) == 1:
             print(backend)
         elif sys.argv[1:2] == ["--exec"] and len(sys.argv) >= 3:
-            os.execvpe(sys.argv[2], sys.argv[2:], dict(env, AM2ARM_DISPLAY_PATH=backend))
+            # --exec /bin/sh session.sh MODE [options...]
+            os.execvpe(sys.argv[2], sys.argv[2:], session_environment(backend, env, sys.argv[4:]))
         else:
             raise SystemExit("Expected --exec followed by a session command.")
     except RuntimeError as error:

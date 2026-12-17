@@ -1,4 +1,4 @@
-"""Package both 1.6.4 edition patches with the verified ARM64 launcher runtime."""
+"""Package both 1.6.5 edition patches with the verified ARM64 launcher runtime."""
 import argparse
 import copy
 import hashlib
@@ -10,7 +10,7 @@ import tempfile
 from zipfile import ZIP_DEFLATED, ZipFile
 
 from knulli_image import IMAGE, add_image
-from build_launcher import adapt_display_session
+from build_launcher import adapt_display_session, standalone_display
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -28,6 +28,10 @@ def display_session():
     return adapt_display_session((ROOT / 'native/unified/runtime/nextui_session.py').read_bytes())
 
 
+def display_profiles():
+    return standalone_display((ROOT / 'native/unified/runtime/compat_display.py').read_bytes())
+
+
 def update(base, patch_root, output, inventory):
     if base.resolve() == output.resolve() or sha256(base) != BASE_SHA256:
         raise ValueError('Select the 1.6.3 Beta 1 ARM64 launcher and a separate output ZIP.')
@@ -35,7 +39,11 @@ def update(base, patch_root, output, inventory):
     sources = {
         'AM2ARM-READ-ME.txt': ROOT / 'launcher/linux/launcher/AM2ARM-READ-ME.txt',
         APP + 'runtime/installation.py': ROOT / 'native/unified/runtime/first_run.py',
+        APP + 'runtime/start.sh': ROOT / 'native/unified/runtime/start.sh',
         APP + 'runtime/first_run.py': ROOT / 'launcher/linux/launcher/first_run.py',
+        APP + 'runtime/route.py': ROOT / 'launcher/linux/launcher/route.py',
+        APP + 'runtime/first_run_gui.py': ROOT / 'launcher/linux/launcher/first_run_gui.py',
+        APP + 'runtime/session.sh': ROOT / 'launcher/linux/launcher/session.sh',
         APP + 'runtime/trimui_device.py': ROOT / 'launcher/linux/launcher/trimui_device.py',
         APP + 'runtime/nextui_present.py': ROOT / 'native/unified/runtime/nextui_present.py',
     }
@@ -55,7 +63,7 @@ def update(base, patch_root, output, inventory):
         rows = old.read(INVENTORY).decode().splitlines()
         updated = inventory.read_text().splitlines()
         for edition, path in (('standard', 'data/runner'), ('dual', 'data/runner'),
-                              ('dual', 'runtime/graphics/libGL.so.1')):
+                              ('standard', 'runtime/graphics/libGL.so.1'), ('dual', 'runtime/graphics/libGL.so.1')):
             key = f'{edition}\t{path}\t'
             index, = (i for i, row in enumerate(rows) if row.startswith(key))
             row, = (row for row in updated if row.startswith(key))
@@ -65,12 +73,12 @@ def update(base, patch_root, output, inventory):
                 raise ValueError('Inventory differs from the patch for ' + path)
             rows[index] = row
         texts = {INVENTORY: ('\n'.join(rows) + '\n').encode(),
-                 APP + 'runtime/nextui_session.py': display_session()}
+                 APP + 'runtime/nextui_session.py': display_session(),
+                 APP + 'runtime/compat_display.py': display_profiles()}
         for member, before, after in (
             ('am2arm-launcher/dependencies/README.md', b'# AM2ARM 1.6.3 Linux runtime',
              b'# AM2ARM Linux runtime'),
-            (APP + 'patcher/handheld_gui.py', b'AUTOPATCHER  1.6.3', b'AUTOPATCHER  1.6.4'),
-            (APP + 'runtime/start.sh', b'AM2ARM 1.6.3 |', b'AM2ARM 1.6.4 |'),
+            (APP + 'patcher/handheld_gui.py', b'AUTOPATCHER  1.6.3', b'AUTOPATCHER  1.6.5'),
         ):
             content = old.read(member)
             if content.count(before) != 1:

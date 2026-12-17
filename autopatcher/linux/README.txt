@@ -1,7 +1,7 @@
 AM2ARM Linux Autopatcher source
 
 This directory contains the patching tools used by the handheld launcher.
-For the 1.6.4 launcher build, see launcher/linux/README.md at the repository root.
+For the 1.6.5 launcher build, see launcher/linux/README.md at the repository root.
 
 From the repository root, prepare the restoration bundle using docs/README.md.
 Use your original Windows AM2R 1.1 ZIP to restore the interface artwork,

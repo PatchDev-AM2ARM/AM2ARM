@@ -12,7 +12,8 @@ versions and source hashes. Upstream files and notices remain unchanged.
 
 GL4ES upstream revision: bc4314d8369f169d3fa81c5ed1b46b3dba4e74a5
 https://github.com/ptitSeb/gl4es
-Apply display/gl4es-wayland.patch to that revision before building.
+Apply display/gl4es-wayland.patch and then display/gl4es-program-cache.patch
+to that revision before building.
 Xwayland is unmodified upstream 22.1.9 with the Meson options in BUILDING.txt:
 https://www.x.org/releases/individual/xserver/xwayland-22.1.9.tar.xz
 

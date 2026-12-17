@@ -22,8 +22,19 @@ def read(path):
 
 def identify(model, cpu, frontend_model, release):
     hardware = (model + '\n' + cpu).lower()
-    if any(s in hardware for s in ('mini flip', 'sstar', 'tg4040')):
+    if any(s in hardware for s in ('mini flip', 'sstar')):
         raise RuntimeError('This board requires another hardware profile.')
+    # NextUI runs both Bricks under PLATFORM=tg5040. The Pro identifies
+    # itself through DEVICE=brickpro or the TG4040 board revision.
+    device = frontend_model.strip().casefold()
+    if 'tg4040' in hardware or device == 'brickpro':
+        revision = re.search(r'\btg4040\b', hardware)
+        if (device not in ('', 'brickpro') or ('tg4040' in hardware and not revision)
+                or not re.search(r'\bsun50iw10(?:p\d+)?\b', hardware)
+                or any(s in hardware for s in ('tg3040', 'tg5040', 'tg5050', 'sun55iw3', 'a523'))):
+            raise RuntimeError('Conflicting TrimUI board identifiers.')
+        # Same 1024x768 panel, direct SDL path, stick axes and face buttons.
+        return 'brick'
     if re.search(r'^NAME=(?:"AmberELEC"|AmberELEC)$', release, re.MULTILINE):
         # The G350 device tree in the RG351MP image identifies itself as RG35.
         profile = AMBERELEC_MODELS.get(model.strip().casefold())

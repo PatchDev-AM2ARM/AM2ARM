@@ -23,6 +23,8 @@ KHASH_MAP_IMPL_INT(attribloclist, attribloc_t *);
 KHASH_MAP_IMPL_INT(uniformlist, uniform_t *);
 KHASH_MAP_IMPL_INT(programlist, program_t *);
 
+#include "am2arm-cache.h"
+
 
 void APIENTRY_GL4ES gl4es_glAttachShader(GLuint program, GLuint shader) {
     DBG(printf("glAttachShader(%d, %d)\n", program, shader);)
@@ -81,6 +83,7 @@ void APIENTRY_GL4ES gl4es_glBindAttribLocation(GLuint program, GLuint index, con
     // send to hardware
     LOAD_GLES2(glBindAttribLocation);
     if(gles_glBindAttribLocation) {
+        cache_binding(glprogram, index, attribloc->name);
         gles_glBindAttribLocation(glprogram->id, index, attribloc->name);
         errorGL();
     } else
@@ -786,12 +789,22 @@ void APIENTRY_GL4ES gl4es_glLinkProgram(GLuint program) {
     if(gles_glLinkProgram) {
         LOAD_GLES(glGetError);
         LOAD_GLES2(glGetProgramiv);
+        char cache_path[PATH_MAX];
+        int cacheable = cache_program_path(glprogram, cache_path);
+        if (cacheable && cache_load(glprogram->id, cache_path)) {
+            glprogram->linked = GL_TRUE;
+            fill_program(glprogram);
+            noerrorShimNoPurge();
+            return;
+        }
         gles_glLinkProgram(glprogram->id);
         GLenum err = gles_glGetError();
         // Get Link Status
         gles_glGetProgramiv(glprogram->id, GL_LINK_STATUS, &glprogram->linked);
         DBG(printf(" link status = %d\n", glprogram->linked);)
         if(glprogram->linked) {
+            if (cacheable && err == GL_NO_ERROR)
+                cache_save(glprogram->id, cache_path);
             fill_program(glprogram);
             noerrorShimNoPurge();
         } else {

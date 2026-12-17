@@ -1,11 +1,11 @@
 {
-  "snapshot": "v1.6.4",
+  "snapshot": "v1.6.5",
   "projects": {
-    "game/android/standard": "cd7eb5b9cffcc7b43588c9ce945b7cd7980dcf624444b161bf6be9eec4657cea",
-    "game/android/dual-screen": "8fca92646d44109e4cd9d8e5ec659feda0ce2e86528a4539999240d5bfa19bba",
-    "game/linux/standard": "72ef1cceadf0e7c2a829da7144a23e05ea7e69cca5c553851255f045faacf824",
-    "game/linux/dual-screen": "00bee19b748378129c71dd9f9beeb5014c4c70da071053565866eec8dc5c701b",
-    "autopatcher/android": "d0acf4e3d19c62f507828adb0c513fa61eac66a367e9136951a21e88cc501c65",
-    "autopatcher/linux": "b19cd85efa25fd3f373c3f81fb7447178c9a7163cab917fa78976da536a1c01f"
+    "game/android/standard": "32adfc8fb87132a43764e7d751d989b6ee7e07ecd3b5c6c3d2a1b1a825d10e1b",
+    "game/android/dual-screen": "942095cb7b2210445cdecc76f16726a404c91550dc4fa26a0673c13667a05dc6",
+    "game/linux/standard": "5d36b62b4e39ed2b3a17f27d5098b61ee9f12282f973827460a01ef30b351346",
+    "game/linux/dual-screen": "7defa804b3ded52c04c75136252078a927f21deb8585d36992f373b050e01e7c",
+    "autopatcher/android": "feeadcaff21114933c2e264145f3a30f1b57570890a560190b6d602972cc0c3d",
+    "autopatcher/linux": "4749e20ccae36b2198caaab6cede7c559de795aceb6b825ec0a5c597af494ea8"
   }
 }

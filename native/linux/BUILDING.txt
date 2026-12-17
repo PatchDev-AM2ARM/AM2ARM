@@ -35,9 +35,24 @@ local source/build paths and verify the resulting ELF architecture and RPATH.
 
 Display integration
 Obtain the GL4ES revision and archive checksum in display/upstream.json, apply
-display/gl4es-wayland.patch with patch -p1, and build Release with DEFAULT_ES=2,
-NO_GBM=ON and CMAKE_SKIP_RPATH=ON for ARM64. Link against the ARM64 Wayland
+display/gl4es-wayland.patch followed by display/gl4es-program-cache.patch
+with patch -p1 for each, and build Release with DEFAULT_ES=2,
+GBM=OFF and CMAKE_SKIP_RPATH=ON for ARM64. Link against the ARM64 Wayland
 client/EGL libraries. The adapter calls the device's vendor GLES/EGL directly.
+
+Use the same Wayland libGL.so.1 in Standard and Dual Screen. The launcher
+sets AM2ARM_PROGRAM_CACHE only on the native Ports path. ARM Mali-G drivers
+with GL_OES_get_program_binary can reuse linked programs. The key includes
+the driver version, GPU, converted shaders and attribute bindings. The
+optional SHA256 symbol comes from the runner's existing libcrypto. Missing
+support, rejected binaries or damaged files use normal linking. No graphics
+cache belongs in a game archive. The direct-display libraries are separate.
+
+Host check for driver matching, shader and binding changes, file integrity
+and driver rejection (run from native/linux with a C compiler and libcrypto)
+
+  cc -std=gnu11 -O2 -Wall -Wextra -Werror display/test-program-cache.c -Wl,--no-as-needed -lcrypto -o /tmp/am2arm-program-test
+  /tmp/am2arm-program-test
 
 Build display/linux-display.c as a shared ARM64 library with -O2 -fPIC
 -fvisibility=hidden -shared and -ldl. Its native-api.h is included; EGL/GLES3
@@ -77,8 +92,8 @@ compatibility with this Android port. Copy save1..3/data.sav/extras.sav while
 both games are closed; do not transfer platform-specific config.ini.
 
 Current release integration
-Linux Standard and Dual Screen use title V1.6.4 and options version 1.6.4.0.
-The launcher is version 1.6.4.
+Linux Standard and Dual Screen use title V1.6.5 and options version 1.6.5.0.
+The launcher is version 1.6.5.
 Set edition.json game_label to AM2ARM or AM2ARM DS for window focus, retaining
 the edition's original game_name and save identity.
 

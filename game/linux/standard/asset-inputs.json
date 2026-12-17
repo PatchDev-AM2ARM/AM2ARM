@@ -3,7 +3,7 @@
   "edition": "standard",
   "platform": "linux",
   "project_file": "AM2RStandardLinux.yyp",
-  "snapshot": "v1.6.4",
+  "snapshot": "v1.6.5",
   "bundle_sha256": "f07f07892bda0ccf1e37da25ef674cda4b12061d4937031c28a9a3ec4e757859",
   "source_files": [
     {
@@ -18,13 +18,13 @@
     },
     {
       "path": "AM2RStandardLinux.yyp",
-      "size": 689306,
-      "sha256": "3ea242deaeed189807f5c6fed63481ec693d75167e50eb09c76b627de281b0dc"
+      "size": 689733,
+      "sha256": "f79a4f43a404fad106cde0951955084ef4665803fa06b5b1c6c657a791a8a5ea"
     },
     {
       "path": "BUILDING.txt",
       "size": 2498,
-      "sha256": "e34331918d1251d3a8e429a2ffe15349405a053b0e25e39ce06df178d9cfb956"
+      "sha256": "1b9eae28c1f8c80cd4164c617b3e9d8b54df5b2693fabfd7c3ae6f096ede84a5"
     },
     {
       "path": "CODE-STYLE.txt",
@@ -49,7 +49,7 @@
     {
       "path": "README.txt",
       "size": 851,
-      "sha256": "b5ed7c38507df6447aa12a61aa287aa033ee6c75e46be41b61d4e05c9dd212c4"
+      "sha256": "24987dc7fdc27f7f7cf154c357ffcb1cc97da4ed38a377245cc9fe8fc0eaa73d"
     },
     {
       "path": "SOURCE-MAP.txt",
@@ -1623,13 +1623,13 @@
     },
     {
       "path": "objects/oA5Vent/Alarm_1.gml",
-      "size": 253,
-      "sha256": "ccebfaec4d79c27e880c9c7ffd8863762e5500875689510ff4b86d0f2e9c892d"
+      "size": 367,
+      "sha256": "1f9c78abc0aaf8c48c5ddee273f402a18af5a471899eede4864a9666259c8885"
     },
     {
       "path": "objects/oA5Vent/Create_0.gml",
-      "size": 66,
-      "sha256": "cf38348ff536d90765b6ea8c63e25292011ea7c60b1e436ad8d9a5b24c5d0e45"
+      "size": 624,
+      "sha256": "7c5fd3de31d28d579ee5006571d859d1ce0bd66460c81e4ad43a67285c604295"
     },
     {
       "path": "objects/oA5Vent/Step_0.gml",
@@ -4694,7 +4694,7 @@
     {
       "path": "objects/oControl/Create_0.gml",
       "size": 161515,
-      "sha256": "3401d061ae6fd1ecaf30d0f0a788c6a20c783e7c7a2faf42857b4e0f83d18acb"
+      "sha256": "2f9507035fcc14063dc700e62c455976801a3ee1f62ed2ab2ccc565b3dd6fde1"
     },
     {
       "path": "objects/oControl/Draw_0.gml",
@@ -8732,14 +8732,14 @@
       "sha256": "723d89c0c1ec1fc8a7947a9358604639dd58284f01bb001b0cc8e7b6b491fa03"
     },
     {
+      "path": "objects/oIGT/CleanUp_0.gml",
+      "size": 60,
+      "sha256": "5dcc086a7fbf76b21d72663b6424d608b4f6e696aed73280b5f00de0e95685cb"
+    },
+    {
       "path": "objects/oIGT/Create_0.gml",
       "size": 91,
       "sha256": "57b4ba111863c14740f15835be2ca14f9fd5d84fb6e39678b159619ffa48293a"
-    },
-    {
-      "path": "objects/oIGT/Destroy_0.gml",
-      "size": 28,
-      "sha256": "a27468f12ec67c2c784f06b18e9b4682495ada9219658fa0164c383a2d42a995"
     },
     {
       "path": "objects/oIGT/Draw_64.gml",
@@ -8748,13 +8748,13 @@
     },
     {
       "path": "objects/oIGT/Step_0.gml",
-      "size": 2090,
-      "sha256": "8ad6db655b4de323951f849bdc8390f3937f1121e8462511b92d84d096a590f6"
+      "size": 2109,
+      "sha256": "03e9c48e191f029a8a66a6a591849e57c0a447e0ac3f5ce58079dee9b755d4a9"
     },
     {
       "path": "objects/oIGT/oIGT.yy",
-      "size": 1361,
-      "sha256": "6466c70e3851e609cacac1e963150a241a77659ae7dd308ea7bb9cf9a0178fd3"
+      "size": 1362,
+      "sha256": "0b5230fb9e2645e94597c0bbba3e332e9a6be01caf636c4ad669017931bf7747"
     },
     {
       "path": "objects/oIceShard/Alarm_0.gml",
@@ -10713,18 +10713,13 @@
     },
     {
       "path": "objects/oLightEngine/CleanUp_0.gml",
-      "size": 56,
-      "sha256": "1ed14116e988aab0fa2569a21d40417acaaa0f9650f9d9c31eb0ed9083ce9aed"
+      "size": 102,
+      "sha256": "967f62f678c746f50bd60b913533e4a656fa95cda438c3971aa9a2d9eeb1a31f"
     },
     {
       "path": "objects/oLightEngine/Create_0.gml",
       "size": 103,
       "sha256": "12cdda3bf5b39b635feedd5d7f00fff57c295988687bedce1aaecffd211942e8"
-    },
-    {
-      "path": "objects/oLightEngine/Destroy_0.gml",
-      "size": 21,
-      "sha256": "4029f36c63a60c737da39e0f7a50b2f999f68f0493930ad640c879fbef501d2f"
     },
     {
       "path": "objects/oLightEngine/Draw_0.gml",
@@ -10758,8 +10753,8 @@
     },
     {
       "path": "objects/oLightEngine/oLightEngine.yy",
-      "size": 2237,
-      "sha256": "c0a0d2f83fc5af8a252416ec566b24ad405a6e6627fb42cb1bc382012793e79c"
+      "size": 2077,
+      "sha256": "453d113203d00815312225737d8c00b79a0783076e7e76762367d09f8b3b4ed2"
     },
     {
       "path": "objects/oLightRay/Create_0.gml",
@@ -20543,8 +20538,8 @@
     },
     {
       "path": "objects/oWater/Draw_0.gml",
-      "size": 877,
-      "sha256": "9d519c5f284c96e7d082a2b9bff229aa9d9273a591fcd9a6d59d29bd840ed5c6"
+      "size": 1079,
+      "sha256": "3ad9135dfff46c68d967ec7a53fddecfa0c84084a71217aa14ae30e76d47403f"
     },
     {
       "path": "objects/oWater/Other_4.gml",
@@ -20899,7 +20894,7 @@
     {
       "path": "options/linux/options_linux.yy",
       "size": 961,
-      "sha256": "0db3845f6868dea5c7824f592071de9cb11063cc5bcf6053f7e9f645f8fb7cc7"
+      "sha256": "4c0075d33d8cd91212e265d8d586e12d35f47a5b9c81d1dfc903b79fc5479f46"
     },
     {
       "path": "options/mac/options_mac.yy",
@@ -55493,8 +55488,8 @@
     },
     {
       "path": "scripts/nano_render_cache/nano_render_cache.gml",
-      "size": 2913,
-      "sha256": "1375121987b3ac065184ff7d6b575dcde4cf763ed7b725cbb5c16925b3cf8fec"
+      "size": 2887,
+      "sha256": "c185995f7e236d9022c510cb696c3267bfc53662fd927d1e65b300d3e858ed98"
     },
     {
       "path": "scripts/nano_render_cache/nano_render_cache.yy",
@@ -57813,8 +57808,8 @@
     },
     {
       "path": "scripts/tile_exists/tile_exists.gml",
-      "size": 292,
-      "sha256": "acf24aba23f7f0593c1c3a23b3252f164003ff2e8bd701e015dff10fdf391b6a"
+      "size": 326,
+      "sha256": "f36326dda7f9bf9e5fabe63b0af6876424dfb198b9627e8fcba1a9c2db26eb94"
     },
     {
       "path": "scripts/tile_exists/tile_exists.yy",
@@ -58003,8 +57998,8 @@
     },
     {
       "path": "scripts/water_strip_batch/water_strip_batch.gml",
-      "size": 3977,
-      "sha256": "8f73ab297336f1742b2d6d8a33ea8294cc7765eeaa5faf8785b9c9385019e052"
+      "size": 4095,
+      "sha256": "f8ebfbfc253e5d98bb307eb19983e817ba9374eb371fc53e8421fc9042efb2f9"
     },
     {
       "path": "scripts/water_strip_batch/water_strip_batch.yy",
@@ -62553,13 +62548,13 @@
     },
     {
       "path": "sprites/sBubble/sBubble.yy",
-      "size": 3775,
-      "sha256": "dd5c3e52fbde2a1dc12f32321760781d2db19444c70d1b237af173582399bbc0"
+      "size": 3785,
+      "sha256": "af73d51546100cc3a081b880c3b54673094358d26e49bac27f25b375f14025d4"
     },
     {
       "path": "sprites/sBubbleL/sBubbleL.yy",
-      "size": 3796,
-      "sha256": "c9822b20b4d03f57564e7f4601475ba6c3d8527a01d0f1defb5fd2919f1f72d5"
+      "size": 3806,
+      "sha256": "d98e1641bdd3a0fb32658ca37b5cb9271ee117b5b19ecc12d410accc94eeeab1"
     },
     {
       "path": "sprites/sBubblesPiece1/sBubblesPiece1.yy",

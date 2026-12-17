@@ -3,7 +3,7 @@
   "edition": "dual-screen",
   "platform": "linux",
   "project_file": "AM2RDualLinux.yyp",
-  "snapshot": "v1.6.4",
+  "snapshot": "v1.6.5",
   "bundle_sha256": "f07f07892bda0ccf1e37da25ef674cda4b12061d4937031c28a9a3ec4e757859",
   "source_files": [
     {
@@ -29,7 +29,7 @@
     {
       "path": "BUILDING.txt",
       "size": 2497,
-      "sha256": "ed17126bf85fae5e7aca77b9e4dbdfd915717f1aee70e94a04618cf13377730d"
+      "sha256": "11746b882fbe06242c67926f646d739a4064e989050a53139f3f40e48d5356ca"
     },
     {
       "path": "CODE-STYLE.txt",
@@ -54,7 +54,7 @@
     {
       "path": "README.txt",
       "size": 852,
-      "sha256": "64b4ea0538f144ef0e50e71d135bd512dadb40e08b1b78943d68e191da1d0fc4"
+      "sha256": "242541ad0ed6817f085e1695cf57a49ca459ec2de0e58e4c716497e4c3ad1953"
     },
     {
       "path": "SOURCE-MAP.txt",
@@ -4734,7 +4734,7 @@
     {
       "path": "objects/oControl/Create_0.gml",
       "size": 161287,
-      "sha256": "640e9206fb5635d60a4713fc09a65e9926cffbece2ec78b90d7463c2c37e4edc"
+      "sha256": "4ca15d4f1de62e862398199f1fd0b6a112bb4eb125b6aa52b63bbc7bb666f812"
     },
     {
       "path": "objects/oControl/Draw_0.gml",
@@ -8775,6 +8775,11 @@
       "path": "objects/oHornoadSpit/oHornoadSpit.yy",
       "size": 1447,
       "sha256": "723d89c0c1ec1fc8a7947a9358604639dd58284f01bb001b0cc8e7b6b491fa03"
+    },
+    {
+      "path": "objects/oIGT/CleanUp_0.gml",
+      "size": 60,
+      "sha256": "5dcc086a7fbf76b21d72663b6424d608b4f6e696aed73280b5f00de0e95685cb"
     },
     {
       "path": "objects/oIGT/Create_0.gml",
@@ -20578,8 +20583,8 @@
     },
     {
       "path": "objects/oWater/Draw_0.gml",
-      "size": 877,
-      "sha256": "9d519c5f284c96e7d082a2b9bff229aa9d9273a591fcd9a6d59d29bd840ed5c6"
+      "size": 1079,
+      "sha256": "3ad9135dfff46c68d967ec7a53fddecfa0c84084a71217aa14ae30e76d47403f"
     },
     {
       "path": "objects/oWater/Other_4.gml",
@@ -20934,7 +20939,7 @@
     {
       "path": "options/linux/options_linux.yy",
       "size": 960,
-      "sha256": "90db87c5a7a85c693017fb3f58b699cb4f8f311c930edddc5e02c7156402ad74"
+      "sha256": "9739cfe1289c4a287931471f4896565624c92c9725e2dedaae16ed78aa59527e"
     },
     {
       "path": "options/mac/options_mac.yy",
@@ -57958,8 +57963,8 @@
     },
     {
       "path": "scripts/tile_exists/tile_exists.gml",
-      "size": 292,
-      "sha256": "acf24aba23f7f0593c1c3a23b3252f164003ff2e8bd701e015dff10fdf391b6a"
+      "size": 326,
+      "sha256": "f36326dda7f9bf9e5fabe63b0af6876424dfb198b9627e8fcba1a9c2db26eb94"
     },
     {
       "path": "scripts/tile_exists/tile_exists.yy",

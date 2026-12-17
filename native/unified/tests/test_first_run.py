@@ -83,20 +83,21 @@ class FirstLaunchTests(unittest.TestCase):
         self.assertIsNone(find_original(self.app, self.card, self.ports))
 
     def test_both_editions_upgrade_in_place_and_reopen_their_own_save(self):
-        old_root = self.library.output
-        donor = donor_at(self.card/'AM2ARM/AM2R_11.zip')
         write_manifests(self.app, version='1.6.4')
+        old_root = Library(self.app, self.card, self.ports).output
+        donor = donor_at(self.card/'AM2ARM/AM2R_11.zip')
+        write_manifests(self.app, version='1.6.5')
         library = Library(self.app, self.card, self.ports)
         for key, label in (('standard', 'standard'), ('dual', 'dual-screen')):
             with self.subTest(key=key):
-                game = game_at(old_root/EDITIONS[key], label)
+                game = game_at(old_root/EDITIONS[key], label, '1.6.4')
                 save = game/'state/save1'
                 save.parent.mkdir()
                 save.write_bytes(label.encode())
                 (game/'data/options.ini').write_bytes(b'custom display')
 
                 def rebuild(source, output, edition, progress, patch_root=None):
-                    return game_at(output/EDITIONS[edition], label, '1.6.4'), 'digest'
+                    return game_at(output/EDITIONS[edition], label, '1.6.5'), 'digest'
 
                 with patch('first_run.prepare_game', side_effect=rebuild):
                     installed, _ = library.install(donor, library.output, key, lambda *_: None)

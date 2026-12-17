@@ -1,6 +1,6 @@
-AM2ARM 1.6.4 Linux Launcher
+AM2ARM 1.6.5 Linux Launcher
 
-The ARM64 Linux ZIP includes Standard 1.6.4 and Dual Screen 1.6.4.
+The ARM64 Linux ZIP includes Standard 1.6.5 and Dual Screen 1.6.5.
 From the repository root, read README.md
 for installation on your particular firmware, the required card paths,
 supported editions and the published hardware verification.
@@ -13,3 +13,7 @@ is in native/trimui. See docs/README.md to restore source inputs.
 
 For an update, export your saves, preserve the existing game folder and follow
 the update instructions for that device in the main README.
+
+If controls stop responding, hold D-pad Down while opening AM2ARM. Release
+it at the prompt. Yes resets the selected edition’s settings and keeps
+saves and unlocks. No or B continues with your settings.

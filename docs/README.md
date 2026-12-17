@@ -1,8 +1,8 @@
-# Building from the 1.6.4 source
+# Building from the 1.6.5 source
 
-For the four game projects, select tag **v1.6.4**. For the Linux launcher with RG35XX Plus support, select the source revision linked in the [1.6.4 release notes](https://github.com/PatchDev-AM2ARM/AM2ARM/releases/tag/v1.6.4). Choose **Code → Download ZIP** or check out that revision with Git. Run the commands below from the folder containing `game`, `autopatcher` and `restoration`.
+Select tag **v1.6.5**. Choose **Code → Download ZIP** and extract the archive or check out that tag with Git. Run the commands below from the folder containing `game`, `autopatcher` and `restoration`.
 
-All four game projects build as 1.6.4. The RG DDS display profile is part of the two Dual Screen projects.
+All four game projects build as 1.6.5. The RG DDS display profile is part of the two Dual Screen projects.
 
 | Project | Folder | Entry point |
 | --- | --- | --- |
@@ -11,19 +11,14 @@ All four game projects build as 1.6.4. The RG DDS display profile is part of the
 | Linux Standard | `game/linux/standard` | `AM2RStandardLinux.yyp` |
 | Linux Dual Screen | `game/linux/dual-screen` | `AM2RDualLinux.yyp` |
 | Android Autopatcher | `autopatcher/android` | `app-android` for the app, `am2r_android_patcher.py` for the PC utility |
-| Linux Launcher | [`launcher/linux`](../launcher/linux/README.md) | `update_launcher.py` for the 1.6.4 handheld download |
+| Linux Launcher | [`launcher/linux`](../launcher/linux/README.md) | `update_launcher.py` for the 1.6.5 handheld download |
 | Linux patcher core and utilities | `autopatcher/linux` | `handheld_launch.py` for handhelds, `linux_patcher.py` for desktop use |
 
-The 1.6.4 launcher packages both edition patches with the runtime from the verified 1.6.3 Beta 1 launcher. [Build and test the Linux launcher](../launcher/linux/README.md)
+The 1.6.5 launcher packages both edition patches with the runtime from the verified 1.6.3 Beta 1 launcher. [Build and test the Linux launcher](../launcher/linux/README.md)
 
 ## Restore the missing project inputs
 
-On a Windows or Linux x86-64 development PC, the portable **AM2R Project Restore Tool (PRT) 0.3.0** includes its decoder and media patches. Check that its `SUPPORTED-RELEASES.txt` lists catalog revision **2026-12-10**. [Download PRT](https://github.com/PatchDev-AM2ARM/AM2R-Project-Restore-Tool/releases/tag/v0.3.0)
-
-1. Choose **Code → Download ZIP** on the selected AM2ARM source revision and extract the entire archive. Use a writable folder on NTFS, ext4 or Btrfs.
-2. Open PRT. Under **Original AM2R 1.1 ZIP**, select your own original Windows 1.1 ZIP and leave it zipped.
-3. Under **Extracted source folder**, open the extracted repository and select **one** project folder containing `asset-inputs.json`. For the four games, use `game/android/standard`, `game/android/dual-screen`, `game/linux/standard` or `game/linux/dual-screen`. For Autopatcher interface media, use `autopatcher/android` or `autopatcher/linux`.
-4. Choose **Restore project assets**. Open the corresponding entry point in the table above. For example, the Linux Standard project is `game/linux/standard/AM2RStandardLinux.yyp`.
+Use the Python tool below for the 1.6.5 projects. If you prefer the portable [AM2R Project Restore Tool](https://github.com/PatchDev-AM2ARM/AM2R-Project-Restore-Tool/releases), check that its catalog lists **AM2ARM 1.6.5** before selecting the project folder containing `asset-inputs.json`.
 
 ### Using the Python tool in this checkout
 

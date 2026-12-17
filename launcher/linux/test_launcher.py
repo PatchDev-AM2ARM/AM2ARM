@@ -24,7 +24,7 @@ BASE = os.environ.get("AM2ARM_BASE_ZIP")
 def setUpModule():
     global lookup, routes, windows, released, work
     from build_launcher import classify_original_zip_errors, respect_completion_notice
-    from update_launcher import display_session
+    from update_launcher import display_profiles, display_session
     if not BASE:
         raise RuntimeError("Set AM2ARM_BASE_ZIP to the verified 1.6.3 standalone ZIP.")
     work = TemporaryDirectory()
@@ -38,6 +38,7 @@ def setUpModule():
         (released / "installation.py").write_bytes((released / "first_run.py").read_bytes())
         session = released / "nextui_session.py"
         session.write_bytes(display_session())
+        (released / "compat_display.py").write_bytes(display_profiles())
         core = released / "patch_core.py"
         core.write_bytes(classify_original_zip_errors(core.read_bytes()))
         gui = released / "handheld_gui.py"
@@ -608,6 +609,27 @@ class PlayerFlow(LauncherArtChecks, unittest.TestCase):
                 self.assertEqual(trimui_device.panel_mapping("rg35xx-stock"), "")
                 self.assertIsNone(trimui_device.firmware_face_buttons("ANBERNIC-keys", (), keys))
 
+    def test_nextui_brick_pro_routes_without_drm_or_wayland(self):
+        import trimui_device
+        from compat_display import library_dirs, video_drivers
+        files = {"/proc/device-tree/model": "sun50iw10",
+                 "/proc/cpuinfo": "Hardware : sun50iw10p1\nRevision : TG4040",
+                 "/etc/os-release": "NAME=NextUI"}
+        env = {"AM2ARM_FRONTEND": "nextui", "PLATFORM": "tg5040", "DEVICE": "brickpro"}
+        for cpu, name, platform in [(files["/proc/cpuinfo"], "brickpro", "tg5040"),
+                                    ("", "brickpro", "tg5040"), ("TG4040", "", "tg5040"),
+                                    ("TG4040", "brick", "tg5040"), ("", "brickpro", "")]:
+            with self.subTest(cpu=cpu, name=name), patch.dict(os.environ, dict(env, DEVICE=name, PLATFORM=platform), clear=True), \
+                    patch.dict(files, {"/proc/cpuinfo": cpu}), \
+                    patch.object(trimui_device, "read", side_effect=lambda path: files.get(path, "")):
+                route, actual = routes.resolve_display("nextui", os.environ)
+                self.assertEqual(route, "direct")
+                device = actual["AM2ARM_DEVICE_PROFILE"]
+                self.assertEqual(trimui_device.display_size(device), (1024, 768))
+                self.assertIn(self.card/".system/tg5040/lib", library_dirs(self.card, device))
+                self.assertEqual(video_drivers(device, ["offscreen", "mali", "dummy"]), ["mali"])
+                self.assertIsNone(trimui_device.firmware_display_loader(device))
+
     def test_knulli_brick_uses_the_board_file_for_a_generic_a133(self):
         import trimui_device
         files = {
@@ -901,6 +923,30 @@ class PlayerFlow(LauncherArtChecks, unittest.TestCase):
             self.assertEqual(window.canvas.itemcget(window.dual.text_item, "text"), "DUAL SCREEN INSTALLED")
             self.assertEqual(window.edition, "standard")
 
+    def test_routing_checks_the_current_shortcut_and_installation_in_one_process(self):
+        from types import SimpleNamespace
+        target = self.card/"AM2ARM Standard"
+        choice = self.card/"edition.txt"
+        choice.write_text("standard\n")
+        library = SimpleNamespace(card=self.card, choice=choice,
+                                  existing=lambda edition: target if edition == "standard" else None)
+        for backend in ("ports", "direct"):
+            env = {"AM2ARM_FRONTEND": "nextui", "AM2ARM_RESUME": "stale path"}
+            for key, expected in [(None, str(target)), ("up", ""), ("down", "reset")]:
+                with self.subTest(backend=backend, key=key), \
+                        patch.object(lookup.Library, "from_environment", return_value=library), \
+                        patch.object(lookup, "held_direction", return_value=key) as held:
+                    actual = routes.session_environment(backend, env, ["auto"])
+                    self.assertEqual(actual["AM2ARM_RESUME"], expected)
+                    held.assert_called_once()
+            for args in (["auto", "--setup"], ["game"], ["patcher"]):
+                self.assertNotIn("AM2ARM_RESUME", routes.session_environment(backend, env, args))
+        choice.write_text("dual\n")
+        with patch.object(lookup.Library, "from_environment", return_value=library), \
+                patch.object(lookup, "held_direction", return_value=None):
+            for backend in ("ports", "direct"):
+                self.assertEqual(routes.session_environment(backend, env, ["auto"])["AM2ARM_RESUME"], "")
+
     def test_relaunch_skips_picker_but_explicit_setup_and_missing_game_open_it(self):
         rt = self.app/"runtime"
         loader = rt/"core/ld-linux-aarch64.so.1"
@@ -910,20 +956,21 @@ class PlayerFlow(LauncherArtChecks, unittest.TestCase):
         gate = self.app/"patcher/launch.sh"
         gate.parent.mkdir()
         actions = self.card/"events"
-        gate.write_text('echo menu >> "$EVENTS"\n')
+        gate.write_text('echo "${AM2ARM_RESET_PROMPT:-menu}" >> "$EVENTS"\n')
         (target/"launch.sh").write_text('echo game >> "$EVENTS"\n')
         loader.write_text('''#!/bin/sh
 case "${4##*/}:$5" in
     first_run.py:screens) echo 1 ;;
-    first_run.py:resume) [ "$VALID" != yes ] || echo "$GAME" ;;
+    first_run.py:resume) case "$VALID" in yes) echo "$GAME";; reset) echo reset;; esac ;;
     first_run.py:*) echo "$GAME" ;;
-    nextui_session.py:*) echo "$5" | sed 's/patcher/menu/' >> "$EVENTS" ;;
+    nextui_session.py:patcher) echo "${AM2ARM_RESET_PROMPT:-menu}" >> "$EVENTS" ;;
+    nextui_session.py:game) echo game >> "$EVENTS" ;;
 esac
 ''')
         loader.chmod(0o755)
         for backend in ("ports", "direct"):
             for valid, args, expected in (("yes", [], ["game"]), ("yes", ["--setup"], ["menu", "game"]),
-                                          ("no", [], ["menu", "game"])):
+                                          ("no", [], ["menu", "game"]), ("reset", [], ["1", "game"])):
                 with self.subTest(backend=backend, valid=valid, args=args):
                     actions.write_text("")
                     env = dict(os.environ, AM2ARM_RUNTIME_DIR=str(rt), SDCARD_PATH=str(self.card),
@@ -932,18 +979,25 @@ esac
                     subprocess.run(["sh", PROTOTYPE/"session.sh", "auto", *args], env=env,
                                    capture_output=True, check=True)
                     self.assertEqual(actions.read_text().splitlines(), expected)
+            for result, expected in [(str(target), ["game"]), ("reset", ["1", "game"]), ("", ["menu", "game"])]:
+                actions.write_text("")
+                # Fail on a second interpreter launch to resolve the same selection.
+                env.update(VALID="invalid", AM2ARM_RESUME=result)
+                subprocess.run(["sh", PROTOTYPE/"session.sh", "auto"], env=env, capture_output=True, check=True)
+                self.assertEqual(actions.read_text().splitlines(), expected)
 
-    def test_resume_rejects_install_only_dual_and_honors_held_control(self):
+    def test_shortcut_uses_the_last_playable_edition(self):
         from types import SimpleNamespace
         library = SimpleNamespace(choice=self.card/"edition.txt", existing=lambda e: self.card/e)
         library.choice.write_text("dual\n")
-        self.assertIsNone(lookup.resume_game(library, "direct", lambda: False))
-        self.assertEqual(lookup.resume_game(library, "ports", lambda: False), self.card/"dual")
+        self.assertIsNone(lookup.resume_game(library, "direct"))
+        self.assertEqual(lookup.resume_game(library, "ports"), self.card/"dual")
         library.choice.write_text("standard\n")
-        self.assertEqual(lookup.resume_game(library, "direct", lambda: False), self.card/"standard")
-        self.assertIsNone(lookup.resume_game(library, "ports", lambda: True))
+        for direction, expected in ((None, self.card/"standard"), ("up", None), ("down", "reset")):
+            with patch.object(lookup, "held_direction", return_value=direction):
+                self.assertEqual(lookup.startup_target(library, "direct"), expected)
         library.existing = lambda e: None
-        self.assertIsNone(lookup.resume_game(library, "ports", lambda: False))
+        self.assertIsNone(lookup.resume_game(library, "ports"))
 
     def test_dpad_menu_override_reads_button_or_hat_without_waiting_for_a_new_press(self):
         import struct
@@ -958,10 +1012,12 @@ esac
             return " ".join(f"{(bits >> pos) & ((1 << 64)-1):x}"
                             for pos in reversed(range(0, max(1, bits.bit_length()), 64)))
         for keys, axes, pressed, y, expected in (
-            ([304,544,545,546,547], [], [544], 0, True),
-            ([304,544,545,546,547], [], [545], 0, False),
-            ([304], [16,17], [], -1, True), ([304], [16,17], [], 1, False),
-            ([103], [], [103], 0, False),
+            ([304,544,545,546,547], [], [544], 0, "up"),
+            ([304,544,545,546,547], [], [545], 0, "down"),
+            ([304,544,545,546,547], [], [544,545], 0, "up"),
+            ([304,103,108], [16,17], [108], 0, "down"),
+            ([304], [16,17], [], -1, "up"), ([304], [16,17], [], 1, "down"),
+            ([304], [16,17], [], 0, None), ([103,108], [], [108], 0, None),
         ):
             with self.subTest(keys=keys, y=y, held=pressed):
                 (cap/"key").write_text(bitmap(keys))
@@ -972,7 +1028,126 @@ esac
                     self.assertEqual(request, 0x80184551)
                     return struct.pack("=6i", y, -1, 1, 0, 0, 0)
                 with patch.object(lookup.fcntl, "ioctl", side_effect=ioctl):
-                    self.assertEqual(lookup.dpad_up_held(sysfs, dev), expected)
+                    self.assertEqual(lookup.held_direction(sysfs, dev), expected)
+
+    def test_reset_and_continue_preserve_progress_and_the_other_edition(self):
+        from types import SimpleNamespace
+        import tkinter as tk
+        library = SimpleNamespace(output=self.card, card=self.card, choice=self.card/"choice",
+                                  version="1.6.5", existing=lambda e: self.card/e)
+        for edition, backend, frontend in (("standard", "direct", "nextui"), ("dual", "ports", "ports")):
+            game = self.card/edition
+            (game/"runtime").mkdir(parents=True)
+            source = PROTOTYPE.parents[2]/"native/linux/runtime/launch.py"
+            (game/"runtime/launch.py").write_bytes(source.read_bytes())
+            library.choice.write_text(edition)
+            with patch.dict(os.environ, {"AM2ARM_DISPLAY_PATH": backend, "AM2ARM_FRONTEND": frontend,
+                            "AM2ARM_RESET_PROMPT": "1", "AM2R_PATCHER_SILENT": "1",
+                            "HOME": str(self.card/("home-" + edition))}):
+                native, options = lookup.settings_directories(game, edition, self.card)
+                options.mkdir(parents=True)
+                other_name = "AM2RDualLinux" if edition == "standard" else "AM2RStandardLinux"
+                other = options.parent/other_name/"config.ini"
+                other.parent.mkdir(exist_ok=True)
+                other.write_bytes(b"Other controls")
+                prefs = {"config.ini": b'[Control]\nCompatibilityMode="1.000000"\n[Sound]\nMusicVolume=4\n',
+                         "modifiers.ini": b"[RandomizerSeed]\nUseManualSeed=1\n",
+                         "gamecontrollerdb.txt": b"custom mapping\n"}
+                progress = {n: n.encode() for n in ("save1", "save2", "save3", "data.sav", "extras.sav", "random1.ini")}
+                for name, data in {**prefs, **progress}.items():
+                    (options/name).write_bytes(data)
+                for answer in ("back", "accept", "yes"):
+                    with self.subTest(edition=edition, answer=answer), patch.object(windows, "held_direction", return_value="down") as held:
+                        win = windows.PlayWindow(tk.Tk(), library, False, (640, 480))
+                        try:
+                            self.assertTrue(win.notice.compatibility)
+                            win.action("down")
+                            win.action("accept")
+                            self.assertFalse(win.closed)
+                            self.assertFalse(win.notice.yes)
+                            held.return_value = None
+                            win.root.after(90, win.root.quit)
+                            win.root.mainloop()
+                            self.assertTrue(win.notice.ready)
+                            if answer == "yes":
+                                win.action("down")
+                                win.action("accept")
+                            else:
+                                win.action(answer)
+                            self.assertTrue(win.closed and win.play)
+                        finally:
+                            if not win.closed:
+                                win.close()
+                    if answer == "yes":
+                        backup, = options.glob("settings-before-reset-*")
+                        self.assertEqual({p.name: p.read_bytes() for p in backup.iterdir()}, prefs)
+                        self.assertFalse(any((options/n).exists() for n in prefs))
+                        self.assertFalse(lookup.compatibility_was_on(native, options))
+                    else:
+                        self.assertFalse(list(options.glob("settings-before-reset-*")))
+                        self.assertEqual({n: (options/n).read_bytes() for n in prefs}, prefs)
+                    self.assertEqual({n: (options/n).read_bytes() for n in progress}, progress)
+                    self.assertEqual(library.choice.read_text(), edition)
+                    self.assertEqual(other.read_bytes(), b"Other controls")
+
+    def test_failed_reset_restores_settings_already_moved(self):
+        config = self.card/"config.ini"
+        config.write_bytes(b"broken ini")
+        (self.card/"modifiers.ini").write_bytes(b"seed")
+        self.assertFalse(lookup.compatibility_was_on(self.card, self.card))
+        rename = Path.rename
+        def fail_second(path, destination):
+            if path == self.card/"modifiers.ini":
+                raise OSError("card is full")
+            return rename(path, destination)
+        with patch.object(Path, "rename", fail_second), self.assertRaises(OSError):
+            lookup.reset_settings(self.card, self.card, self.card)
+        self.assertEqual(config.read_bytes(), b"broken ini")
+        self.assertEqual((self.card/"modifiers.ini").read_bytes(), b"seed")
+        self.assertFalse(list(self.card.glob("settings-before-reset-*")))
+
+    def test_stock_reset_uses_the_settings_folder_in_the_installation_record(self):
+        import json
+        game = self.card/"games/Standard"
+        (game/"runtime").mkdir(parents=True)
+        source = PROTOTYPE.parents[2]/"native/linux/runtime/launch.py"
+        (game/"runtime/launch.py").write_bytes(source.read_bytes())
+        older = self.card/"earlier-install/state/config/AM2RStandardLinux"
+        older.mkdir(parents=True)
+        (older/"config.ini").write_text("[Sound]\nMusicVolume=0\n")
+        (older/"save1").write_bytes(b"progress")
+        record = self.card/"AM2ARM/state/installation.json"
+        record.parent.mkdir(parents=True)
+        record.write_text(json.dumps({"game":"games/Standard", "stock_saves":str(older.relative_to(self.card))}))
+        with patch.dict(os.environ, {"AM2ARM_DISPLAY_PATH":"direct", "AM2ARM_FRONTEND":"stock",
+                                     "HOME":str(self.card/"home")}):
+            native, options = lookup.settings_directories(game, "standard", self.card)
+            self.assertEqual(options, older)
+            lookup.reset_settings(game, native, options)
+            self.assertEqual(native.resolve(), older)
+            self.assertEqual((native/"save1").read_bytes(), b"progress")
+            self.assertFalse((native/"config.ini").exists())
+
+    def test_down_without_a_remembered_edition_waits_for_the_player_to_choose_one(self):
+        from types import SimpleNamespace
+        import tkinter as tk
+        library = SimpleNamespace(output=self.card, card=self.card, ports=self.ports, app=self.app,
+                                  choice=self.card/"choice", version="1.6.5", existing=lambda e: self.card/e)
+        with patch.dict(os.environ, {"AM2ARM_DISPLAY_PATH":"ports", "AM2ARM_RESET_PROMPT":"1",
+                                     "HOME":str(self.card/"home")}), patch.object(windows, "held_direction", return_value=None):
+            win = windows.PlayWindow(tk.Tk(), library, False, (640,480))
+            try:
+                win.root.update()
+                self.assertIsNone(win.notice)
+                win.finish_intro()
+                win.select_edition("dual")
+                self.assertEqual(win.notice.edition, "DUAL SCREEN")
+                win.action("back")
+                self.assertTrue(win.play and win.closed)
+                self.assertEqual(library.choice.read_text().strip(), "dual")
+            finally:
+                if not win.closed:
+                    win.close()
 
     @unittest.skipUnless(os.environ.get("AM2ARM_LAUNCHER_ZIP"), "Set AM2ARM_LAUNCHER_ZIP for packaged entries.")
     def test_only_one_am2arm_entry_per_firmware_menu(self):

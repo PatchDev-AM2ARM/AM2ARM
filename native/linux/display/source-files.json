@@ -3,7 +3,8 @@
     "url": "https://github.com/ptitSeb/gl4es",
     "revision": "bc4314d8369f169d3fa81c5ed1b46b3dba4e74a5",
     "archive_sha256": "2ef4d54c58d1e9db319bb8f91509b72effe3c5229096a0c6d39e1b2c26bdfef3",
-    "patch_sha256": "c40c7615b3b4c46280354e46170518e8dda272c04c37b0db256398fb9aa124d5"
+    "patch_sha256": "c40c7615b3b4c46280354e46170518e8dda272c04c37b0db256398fb9aa124d5",
+    "program_cache_patch_sha256": "46f4e166a183fa1472281f6c5d4d0c9e8f94729aa87c47270d5092e849420beb"
   },
   "files": {
     "Android.mk": "7d4b3abde1134421131f5b8fa89bcd7f47ab8d4acc314947319b3246ff244a34",
@@ -98,6 +99,7 @@
     "src/egl/egl.c": "c5078f2ff1c9f8af990232fce1ef9e076061e9b1dd73195e1b368284d62787d0",
     "src/egl/egl.h": "b87c86a2a71e055eece982ef9406bb731861eeb6bb871e5d2f903bc99f4e4d97",
     "src/egl/lookup.c": "a86b1337dd5939d7bbe461a8b1d60643ff257cb48cde57d7bf24938d6db390fd",
+    "src/gl/am2arm-cache.h": "a505e543d9f56287790764b8e6b616e54740b253dc8a334ff9107ffa60c9770b",
     "src/gl/arbconverter.c": "d741c1a9dc28ed4643e8b251923eab4ce92c1d1e5fbd16a5d5ef52bc7c8bfd22",
     "src/gl/arbconverter.h": "2d8361629b2a33d956e50a5f281c93d9786addb5da05023c3bbb336167dab672",
     "src/gl/arbgenerator.c": "abb4e7eac731d560c4a42babde317ab8bb1d2625a0656a15b63f8137ba5d4890",
@@ -187,8 +189,8 @@
     "src/gl/pointsprite.h": "4bd4d5e13b9b66b7c4e773af229af7b44906a48bee989ee2f43c8dc6aeb69708",
     "src/gl/preproc.c": "4c6bddad3e7347329374c6a138f74db335c01b4d1d2ef7d7efd52767b52c3f93",
     "src/gl/preproc.h": "16011900844217e8c4c5837b4a115a6b7fd6d30dab8dd8b6569b8b6ba30bbaa8",
-    "src/gl/program.c": "7e0ea0a37737555ec3eb3cfeccd808f6a910fc52769c8ce64a8de73e14432f2b",
-    "src/gl/program.h": "9e133ab69782118ab6b3d28cb6df072192524fe10e538bfd08d10db9d0458ef3",
+    "src/gl/program.c": "fb4e21d6f0ac78db99cc3c21fe4045de15cd7150352f255194f1261343832646",
+    "src/gl/program.h": "58e1d9ec3e199d158c767125127080459af4c9170fd57f8a690fd55faec4c353",
     "src/gl/queries.c": "4d0765cb9bb1ca00ae5e9f8485bfa91af66d8c968bf3ea363467e518ee13b97f",
     "src/gl/queries.h": "1897cf54af76044be45a304dee62e31ada330783fd323bd34baffa56ca699a36",
     "src/gl/raster.c": "0e581c4f657478f7087b4bda1c5c621d08f224297cb00b0ffecd5aca3982ef7e",

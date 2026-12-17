@@ -206,6 +206,8 @@ typedef struct {
 
 typedef struct {
     GLuint          id;     // internal id of the shader
+    unsigned char   bindings_key[32];  // ordered pre-link attribute assignments
+    int             skip_cache;
     int             linked;
     int             validated;
     GLenum          valid_result;

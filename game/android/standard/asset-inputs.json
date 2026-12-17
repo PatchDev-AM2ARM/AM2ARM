@@ -3,7 +3,7 @@
   "edition": "standard",
   "platform": "android",
   "project_file": "AM2R-project.yyp",
-  "snapshot": "v1.6.4",
+  "snapshot": "v1.6.5",
   "bundle_sha256": "f07f07892bda0ccf1e37da25ef674cda4b12061d4937031c28a9a3ec4e757859",
   "source_files": [
     {
@@ -18,13 +18,13 @@
     },
     {
       "path": "AM2R-project.yyp",
-      "size": 688879,
-      "sha256": "9d35e90c6fce91adb584f1f0df35ffadf31b443d310c6f12eb42f8e7bf495655"
+      "size": 689306,
+      "sha256": "7bbb011abd6eccfd098558b4b790a20412232af68e5a2a217d102e7be6ec9319"
     },
     {
       "path": "BUILDING.txt",
       "size": 1390,
-      "sha256": "79ff6702bcd99abdba8eb5737434270ada011510ef24b64a18c8980e192beeed"
+      "sha256": "087990a01f7e5f03908a71e42397ae9278d0eacda1e89fa1801d3ba49acba1a5"
     },
     {
       "path": "CODE-STYLE.txt",
@@ -49,12 +49,12 @@
     {
       "path": "README.txt",
       "size": 841,
-      "sha256": "921b1fb107da17851162060a8e3b2f0ef53a18329046269db9a03b2fa2452aed"
+      "sha256": "614e00b28ec148c177dc3c455e9dc8271cb737e44c7caa2367baed9d326a5f41"
     },
     {
       "path": "RUNTIME-INTEGRATION.txt",
       "size": 1705,
-      "sha256": "5d0e43c93bfb6abd202eba9c7e79e0b31607b6844b664cdcc74c7713ed993639"
+      "sha256": "dec52c96ce2b73a8c18ae16fed574ef92133c969cbd65c9a7deebc078fb5ac38"
     },
     {
       "path": "SAVE-SYNC.txt",
@@ -1633,13 +1633,13 @@
     },
     {
       "path": "objects/oA5Vent/Alarm_1.gml",
-      "size": 253,
-      "sha256": "ccebfaec4d79c27e880c9c7ffd8863762e5500875689510ff4b86d0f2e9c892d"
+      "size": 367,
+      "sha256": "1f9c78abc0aaf8c48c5ddee273f402a18af5a471899eede4864a9666259c8885"
     },
     {
       "path": "objects/oA5Vent/Create_0.gml",
-      "size": 66,
-      "sha256": "cf38348ff536d90765b6ea8c63e25292011ea7c60b1e436ad8d9a5b24c5d0e45"
+      "size": 624,
+      "sha256": "7c5fd3de31d28d579ee5006571d859d1ce0bd66460c81e4ad43a67285c604295"
     },
     {
       "path": "objects/oA5Vent/Step_0.gml",
@@ -4704,7 +4704,7 @@
     {
       "path": "objects/oControl/Create_0.gml",
       "size": 160890,
-      "sha256": "c9137a15addd2a4998e5c51ed1e60a33b19dcab715762c4947aabc115b2b9544"
+      "sha256": "11f088787c8be1511ec689cb99b9c40b55f19bc627baa89f488352c28987a133"
     },
     {
       "path": "objects/oControl/Draw_0.gml",
@@ -8717,14 +8717,14 @@
       "sha256": "723d89c0c1ec1fc8a7947a9358604639dd58284f01bb001b0cc8e7b6b491fa03"
     },
     {
+      "path": "objects/oIGT/CleanUp_0.gml",
+      "size": 60,
+      "sha256": "5dcc086a7fbf76b21d72663b6424d608b4f6e696aed73280b5f00de0e95685cb"
+    },
+    {
       "path": "objects/oIGT/Create_0.gml",
       "size": 91,
       "sha256": "57b4ba111863c14740f15835be2ca14f9fd5d84fb6e39678b159619ffa48293a"
-    },
-    {
-      "path": "objects/oIGT/Destroy_0.gml",
-      "size": 28,
-      "sha256": "a27468f12ec67c2c784f06b18e9b4682495ada9219658fa0164c383a2d42a995"
     },
     {
       "path": "objects/oIGT/Draw_64.gml",
@@ -8733,13 +8733,13 @@
     },
     {
       "path": "objects/oIGT/Step_0.gml",
-      "size": 2090,
-      "sha256": "8ad6db655b4de323951f849bdc8390f3937f1121e8462511b92d84d096a590f6"
+      "size": 2109,
+      "sha256": "03e9c48e191f029a8a66a6a591849e57c0a447e0ac3f5ce58079dee9b755d4a9"
     },
     {
       "path": "objects/oIGT/oIGT.yy",
-      "size": 1361,
-      "sha256": "6466c70e3851e609cacac1e963150a241a77659ae7dd308ea7bb9cf9a0178fd3"
+      "size": 1362,
+      "sha256": "0b5230fb9e2645e94597c0bbba3e332e9a6be01caf636c4ad669017931bf7747"
     },
     {
       "path": "objects/oIceShard/Alarm_0.gml",
@@ -10698,18 +10698,13 @@
     },
     {
       "path": "objects/oLightEngine/CleanUp_0.gml",
-      "size": 56,
-      "sha256": "1ed14116e988aab0fa2569a21d40417acaaa0f9650f9d9c31eb0ed9083ce9aed"
+      "size": 102,
+      "sha256": "967f62f678c746f50bd60b913533e4a656fa95cda438c3971aa9a2d9eeb1a31f"
     },
     {
       "path": "objects/oLightEngine/Create_0.gml",
       "size": 103,
       "sha256": "12cdda3bf5b39b635feedd5d7f00fff57c295988687bedce1aaecffd211942e8"
-    },
-    {
-      "path": "objects/oLightEngine/Destroy_0.gml",
-      "size": 21,
-      "sha256": "4029f36c63a60c737da39e0f7a50b2f999f68f0493930ad640c879fbef501d2f"
     },
     {
       "path": "objects/oLightEngine/Draw_0.gml",
@@ -10743,8 +10738,8 @@
     },
     {
       "path": "objects/oLightEngine/oLightEngine.yy",
-      "size": 2237,
-      "sha256": "c0a0d2f83fc5af8a252416ec566b24ad405a6e6627fb42cb1bc382012793e79c"
+      "size": 2077,
+      "sha256": "453d113203d00815312225737d8c00b79a0783076e7e76762367d09f8b3b4ed2"
     },
     {
       "path": "objects/oLightRay/Create_0.gml",
@@ -20528,8 +20523,8 @@
     },
     {
       "path": "objects/oWater/Draw_0.gml",
-      "size": 877,
-      "sha256": "9d519c5f284c96e7d082a2b9bff229aa9d9273a591fcd9a6d59d29bd840ed5c6"
+      "size": 1079,
+      "sha256": "3ad9135dfff46c68d967ec7a53fddecfa0c84084a71217aa14ae30e76d47403f"
     },
     {
       "path": "objects/oWater/Other_4.gml",
@@ -20869,7 +20864,7 @@
     {
       "path": "options/android/options_android.yy",
       "size": 4055,
-      "sha256": "c8b48048c237dc9568da02f8cf3f9c472cbc1c5bced28829d9ed7f98259a785b"
+      "sha256": "0c3792046210dfe49a4b2bca0ca90873dec86e6498a5f650cbfd027dbd7eea3d"
     },
     {
       "path": "options/html5/options_html5.yy",
@@ -57783,8 +57778,8 @@
     },
     {
       "path": "scripts/tile_exists/tile_exists.gml",
-      "size": 292,
-      "sha256": "acf24aba23f7f0593c1c3a23b3252f164003ff2e8bd701e015dff10fdf391b6a"
+      "size": 326,
+      "sha256": "f36326dda7f9bf9e5fabe63b0af6876424dfb198b9627e8fcba1a9c2db26eb94"
     },
     {
       "path": "scripts/tile_exists/tile_exists.yy",
@@ -57973,8 +57968,8 @@
     },
     {
       "path": "scripts/water_strip_batch/water_strip_batch.gml",
-      "size": 3977,
-      "sha256": "8f73ab297336f1742b2d6d8a33ea8294cc7765eeaa5faf8785b9c9385019e052"
+      "size": 4095,
+      "sha256": "f8ebfbfc253e5d98bb307eb19983e817ba9374eb371fc53e8421fc9042efb2f9"
     },
     {
       "path": "scripts/water_strip_batch/water_strip_batch.yy",
@@ -62523,13 +62518,13 @@
     },
     {
       "path": "sprites/sBubble/sBubble.yy",
-      "size": 3775,
-      "sha256": "dd5c3e52fbde2a1dc12f32321760781d2db19444c70d1b237af173582399bbc0"
+      "size": 3785,
+      "sha256": "af73d51546100cc3a081b880c3b54673094358d26e49bac27f25b375f14025d4"
     },
     {
       "path": "sprites/sBubbleL/sBubbleL.yy",
-      "size": 3796,
-      "sha256": "c9822b20b4d03f57564e7f4601475ba6c3d8527a01d0f1defb5fd2919f1f72d5"
+      "size": 3806,
+      "sha256": "d98e1641bdd3a0fb32658ca37b5cb9271ee117b5b19ecc12d410accc94eeeab1"
     },
     {
       "path": "sprites/sBubblesPiece1/sBubblesPiece1.yy",

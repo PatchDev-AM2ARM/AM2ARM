@@ -1,10 +1,10 @@
-AM2ARM 1.6.4 source restoration
+AM2ARM 1.6.5 source restoration
 
 Portable Project Restore Tool
 
-Download PRT 0.3.0 for your development PC. SUPPORTED-RELEASES.txt in the
-portable package should list catalog revision 2026-12-10.
-https://github.com/PatchDev-AM2ARM/AM2R-Project-Restore-Tool/releases/tag/v0.3.0
+Use the Python instructions below for 1.6.5. If you use the portable
+tool, check that its catalog lists AM2ARM 1.6.5 before restoring.
+https://github.com/PatchDev-AM2ARM/AM2R-Project-Restore-Tool/releases
 
 Extract the complete AM2ARM repository from GitHub's Code > Download ZIP.
 Open PRT and select your own original Windows AM2R 1.1 ZIP. For the source

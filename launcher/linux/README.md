@@ -2,14 +2,14 @@
 
 Open **AM2ARM** from the handheld menu to install or play Standard or Dual Screen. The launcher uses the original Windows AM2R 1.1 ZIP supplied by the player. Both editions are available from the same menu. The firmware determines which display outputs the game can use. [Player setup and firmware paths](../../README.md#install-on-linux)
 
-## Build the 1.6.4 launcher
+## Build the 1.6.5 launcher
 
-Use the 1.6.3 Beta 1 launcher as the base. Generate a patch for each rebuilt 1.6.4 game with `autopatcher/linux/make_patch_data.py` and your own original Windows AM2R 1.1 ZIP. Place the two sets of patch files in `patch-bundle/standard/` and `patch-bundle/dual/`.
+Use the 1.6.3 Beta 1 launcher as the base. Generate a patch for each rebuilt 1.6.5 game with `autopatcher/linux/make_patch_data.py` and your own original Windows AM2R 1.1 ZIP. Place the two sets of patch files in `patch-bundle/standard/` and `patch-bundle/dual/`.
 
 Install SquashFS tools for `mksquashfs`. The builder regenerates the Brick's KNULLI runtime image from the same launcher files shipped on the card. From the repository root, run the following command with your local paths.
 
 ```sh
-python3 launcher/linux/update_launcher.py path/to/AM2ARM-Launcher-1.6.3-beta.1-linux-arm64.zip path/to/patch-bundle AM2ARM-Launcher-1.6.4-linux-arm64.zip
+python3 launcher/linux/update_launcher.py path/to/AM2ARM-Launcher-1.6.3-beta.1-linux-arm64.zip path/to/patch-bundle AM2ARM-Launcher-1.6.5-linux-arm64.zip
 ```
 
 The default dependency inventory matches the release binaries. For a different build, pass `--inventory path/to/inventory.tsv` with the corresponding runner and graphics library entries.
@@ -45,7 +45,7 @@ Use the same environment variables after building. The tests use Python’s Tk m
 xvfb-run -a python3 -B -m unittest discover -v
 ```
 
-The checks cover controller navigation, install and play labels, direct relaunch, edition switching, original ZIP discovery, Ports artwork, firmware display and audio routes, bundled libraries, notices and the KNULLI image. Hardware reports are listed separately in the [compatibility table](../../README.md#compatibility).
+The checks cover controller navigation, install and play labels, direct relaunch, edition switching, settings recovery, original ZIP discovery, Ports artwork, firmware display and audio routes, bundled libraries, notices and the KNULLI image. Hardware reports are listed separately in the [compatibility table](../../README.md#compatibility).
 
 ## Source layout
 

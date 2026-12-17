@@ -1,7 +1,7 @@
 AM2ARM Linux launcher
 
 The standalone download contains one am2arm-launcher folder. Its Ports,
-Apps and Tools shortcuts start the same launcher in auto mode. The 1.6.4
+Apps and Tools shortcuts start the same launcher in auto mode. The 1.6.5
 card instructions are in launcher/linux/launcher/AM2ARM-READ-ME.txt at
 the repository root.
 
@@ -17,6 +17,16 @@ round trip. It passes the working socket to session.sh for both setup and play.
 The game starts from its own launcher with the firmware's audio and controller
 environment. On supported direct-display handhelds, the installer uses the
 firmware's SDL2 video driver.
+The NextUI Brick Pro uses the TG4040 revision or brickpro device label
+with the sun50iw10 family to select the 1024x768 Brick profile.
+
+Normal launches check the saved edition and D-pad in the routing process.
+Writable installations can reuse bundled Python bytecode under the launcher's
+state folder. On native Wayland, compatible Mali-G drivers can also reuse
+programs in AM2ARM-data/graphics-cache. An empty file named
+AM2ARM-data/disable-startup-cache.txt bypasses both caches for diagnosis.
+The verification receipt, original ZIP and save folders remain independent.
+
 On the Miyoo Flip V2 and TrimUI Smart Pro S with KMSDRM, the Standard game uses
 a GL4ES adapter backed by the firmware's SDL2 window and EGL context. The
 firmware owns the hardware graphics libraries. See runtime/compat_display.py
@@ -46,7 +56,7 @@ as described in docs/README.md, then run the tests from the repository root:
 
 Assembling the 1.6.3 base launcher
 
-For the 1.6.4 player download, follow launcher/linux/README.md from the
+For the 1.6.5 player download, follow launcher/linux/README.md from the
 repository root. The instructions below build its earlier standalone base.
 
 For launcher-only changes, extract the verified standalone 1.6.3 ZIP. Use

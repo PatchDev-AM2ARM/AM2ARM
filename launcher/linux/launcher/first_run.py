@@ -3,14 +3,15 @@ import fcntl
 import hashlib
 import os
 from pathlib import Path, PurePosixPath
+import stat
 import subprocess
 import struct
 import sys
-from zipfile import BadZipFile, ZipFile
 
 from handheld_platform import active_sway_outputs
 from handheld_input import capability_bits, is_gamepad
 from installation import Library
+from nextui_layout import stock_save_directory
 
 
 ORIGINAL_FOLDER = "AM2ARM"
@@ -61,6 +62,7 @@ def retire_edition_entries(card):
 
 
 def find_original(app, card, ports):
+    from zipfile import BadZipFile, ZipFile
     primary = card / ORIGINAL_FOLDER
     directories = [primary, card, app.parent, card / "am2arm-launcher", ports, app,
                    app / "patcher/input", card / "Downloads", card / "Download",
@@ -146,8 +148,9 @@ def selected_game(library):
     return library.existing(edition) if edition else None
 
 
-def dpad_up_held(input_class=Path("/sys/class/input"), devices=Path("/dev/input")):
+def held_direction(input_class=Path("/sys/class/input"), devices=Path("/dev/input")):
     """Read the current D-pad state once, without grabbing the controller."""
+    down = False
     for entry in input_class.glob("event*"):
         try:
             caps = entry / "device/capabilities"
@@ -157,24 +160,111 @@ def dpad_up_held(input_class=Path("/sys/class/input"), devices=Path("/dev/input"
                 continue
             with (devices / entry.name).open("rb", buffering=0) as pad:
                 # Linux EVIOCGKEY with a 96-byte KEY_MAX bitmap and EVIOCGABS(ABS_HAT0Y).
-                if 544 in keys or 103 in keys:
+                if keys.intersection((544, 545, 103, 108)):
                     pressed = fcntl.ioctl(pad, 0x80604518, bytes(96))
                     if any(pressed[key // 8] & (1 << (key % 8)) for key in (544, 103) if key in keys):
-                        return True
+                        return "up"
+                    if any(pressed[key // 8] & (1 << (key % 8)) for key in (545, 108) if key in keys):
+                        down = True
                 if 17 in axes:
                     hat = fcntl.ioctl(pad, 0x80184551, bytes(24))
-                    if struct.unpack_from("=i", hat)[0] < 0:
-                        return True
+                    y = struct.unpack_from("=i", hat)[0]
+                    if y < 0:
+                        return "up"
+                    if y > 0:
+                        down = True
         except (OSError, ValueError):
             continue
+    return "down" if down else None
+
+
+def resume_game(library, backend):
+    edition = remembered_edition(library)
+    if not edition or (edition == "dual" and backend == "direct"):
+        return None
+    return library.existing(edition)
+
+
+def startup_target(library, backend):
+    direction = held_direction()
+    if direction == "up":
+        return None
+    if direction == "down":
+        return "reset"
+    return resume_game(library, backend)
+
+
+def initial_target(library, env, resume):
+    if env.get("AM2ARM_FRONTEND") == "ports" and env.get("AM2ARM_DEVICE_PROFILE") in ("g350", "rg351p"):
+        from ports_art import prepare_ports_art
+        prepare_ports_art(library.ports, library.app)
+    target = startup_target(library, env["AM2ARM_DISPLAY_PATH"]) if resume else None
+    if isinstance(target, Path):
+        retire_edition_entries(library.card)
+    return target
+
+
+def settings_directories(game, edition, card):
+    name = {"standard": "AM2RStandardLinux", "dual": "AM2RDualLinux"}[edition]
+    native = Path.home() / ".config" / name
+    if os.environ["AM2ARM_DISPLAY_PATH"] == "ports":
+        return native, game / "state/config" / name
+    if os.environ.get("AM2ARM_FRONTEND") == "stock":
+        return native, stock_save_directory(card, game)
+    return native, native
+
+
+def compatibility_was_on(native, options):
+    import configparser
+    """An unreadable preference must never prevent recovery."""
+    for directory in dict.fromkeys((options, native)):
+        path = directory / "config.ini"
+        try:
+            if path.is_symlink() or not path.is_file():
+                continue
+            if path.stat().st_size > 1024 * 1024:
+                return False
+            saved = configparser.ConfigParser(strict=False, interpolation=None)
+            with path.open(encoding="utf-8-sig") as stream:
+                saved.read_file(stream)
+            return float(saved.get("Control", "CompatibilityMode", fallback="0").strip('"')) == 1
+        except (OSError, ValueError, configparser.Error):
+            return False
     return False
 
 
-def resume_game(library, backend, held=dpad_up_held):
-    edition = remembered_edition(library)
-    if not edition or (edition == "dual" and backend == "direct") or held():
-        return None
-    return library.existing(edition)
+def reset_settings(game, native, options):
+    """Move only per-edition preferences aside. The game supplies its own first-run defaults."""
+    import runpy
+    import tempfile
+    if native != options:
+        # Use the installed runner's migration/conflict rules before modifying portable settings.
+        bind = runpy.run_path(str(game / "runtime/launch.py"))["bind_save_directory"]
+        bind(native, options)
+    files = []
+    for name in ("config.ini", "modifiers.ini", "gamecontrollerdb.txt"):
+        path = options / name
+        try:
+            mode = path.lstat().st_mode
+        except FileNotFoundError:
+            continue
+        if not stat.S_ISREG(mode):
+            raise OSError("Expected a settings file: " + name)
+        files.append(path)
+    if not files:
+        return
+    backup = Path(tempfile.mkdtemp(prefix="settings-before-reset-", dir=options))
+    moved = []
+    try:
+        for path in files:
+            path.rename(backup / path.name)
+            moved.append(path)
+    except OSError:
+        for path in reversed(moved):
+            (backup / path.name).rename(path)
+        backup.rmdir()
+        raise
+    print("Previous game settings saved in", backup, flush=True)
 
 
 if __name__ == "__main__":
@@ -184,12 +274,7 @@ if __name__ == "__main__":
         library = Library.from_environment()
         action = sys.argv[1]
         if action in ("resume", "setup"):
-            if os.environ.get("AM2ARM_FRONTEND") == "ports" and os.environ.get("AM2ARM_DEVICE_PROFILE") in ("g350", "rg351p"):
-                from ports_art import prepare_ports_art
-                prepare_ports_art(library.ports, library.app)
-            target = resume_game(library, os.environ["AM2ARM_DISPLAY_PATH"]) if action == "resume" else None
-            if target:
-                retire_edition_entries(library.card)
+            target = initial_target(library, os.environ, action == "resume")
         else:
             target = selected_game(library)
         if target:

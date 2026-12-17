@@ -1,4 +1,4 @@
-AM2ARM 1.6.3 - native ARM64 Linux integration
+AM2ARM 1.6.5 - native ARM64 Linux integration
 
 This package supplies the matching native launcher/display source and GL4ES
 changes for AM2ARM Standard and Dual Screen on compatible ARM64 Wayland firmware.
@@ -26,8 +26,9 @@ Include libAM2ARMHaptics.so in the installed game data folder. It connects the
 existing vibration values to a matching Linux force-feedback controller.
 
 GL4ES revision, original archive hash and all local changes are supplied in
-display/upstream.json and display/gl4es-wayland.patch. The patch includes the
-Wayland protocol bindings. The pinned dependency sources also
+display/upstream.json, display/gl4es-wayland.patch and
+display/gl4es-program-cache.patch. The first patch includes the Wayland
+protocol bindings. The pinned dependency sources also
 provide the reviewed library source and upstream provenance.
 
 runtime contains the actual matching launcher, focus and volume helpers,

@@ -8,7 +8,7 @@ function nano_render_same(_a,_b) {
 // The key describes pixels, not world position. Animated frames, arms, facing,
 // palette and tint all invalidate it. A recreated surface explicitly clears it.
 function nano_render_player_redraw() {
-    if (!(os_type == os_linux && global.nano_enabled) || shader_current()!=-1) {
+    if (os_type != os_linux || shader_current()!=-1) {
         if (array_length(oCharacter.nano_render_pose)>0) oCharacter.nano_render_pose=[];
         return true;
     }

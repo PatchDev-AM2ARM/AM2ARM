@@ -73,6 +73,11 @@ def runtime_inventory(archive, audio_rows):
     return "".join(lines).encode()
 
 
+def standalone_display(original):
+    """Use firmware display libraries without consulting a separate port installation."""
+    return original.replace(b"card/'Persistent/portmaster/lib', ", b"")
+
+
 def adapt_display_session(original):
     changes = (
         (b"        game = Path(os.environ['AM2ARM_PLAY_DIR']) if os.environ.get('AM2ARM_PLAY_DIR') else installed_game(CARD)\n",
@@ -173,7 +178,7 @@ def build(base, output, westonpack, darkos_audio):
                 replacements[entry] = (script[:-len(suffix)] + b'set -- auto "$@"\n'
                                        + card_script + b'\nexec /bin/sh "$card/am2arm-launcher/launch.sh" "$@"\n')
             compat = RUNTIME + "compat_display.py"
-            replacements[compat] = original.read(compat).replace(b"card/'Persistent/portmaster/lib', ", b"")
+            replacements[compat] = standalone_display(original.read(compat))
             session = RUNTIME + "nextui_session.py"
             replacements[session] = adapt_display_session(original.read(session))
             core = "am2arm-launcher/AM2ARM/patcher/patch_core.py"

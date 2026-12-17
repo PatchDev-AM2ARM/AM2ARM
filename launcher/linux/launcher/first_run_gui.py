@@ -1,8 +1,11 @@
 """Select and play an edition from the handheld's single launcher entry."""
 import os
+import tkinter as tk
 from zipfile import BadZipFile
 
-from first_run import ORIGINAL_FOLDER, find_original, remembered_edition, retire_edition_entries
+from first_run import (ORIGINAL_FOLDER, compatibility_was_on, find_original, held_direction,
+                       remembered_edition, reset_settings, resume_game, retire_edition_entries,
+                       settings_directories)
 from handheld_gui import FilePicker, HandheldWindow, Notice
 from handheld_visuals import CanvasButton
 from menu_entries import write_text
@@ -22,6 +25,81 @@ class EditionButton(CanvasButton):
         self.canvas.itemconfigure(self.text_item, anchor="center")
 
 
+class SettingsResetMenu:
+    """The two-row page from Dual Screen's 320 x 240 startup setup."""
+    def __init__(self, root, edition, compatibility, beep, choose):
+        self.edition = "DUAL SCREEN" if edition == "dual" else "STANDARD"
+        self.compatibility = compatibility
+        self.beep, self.choose = beep, choose
+        self.yes = self.ready = False
+        self.message = ""
+        self.canvas = tk.Canvas(root, bg="black", highlightthickness=0)
+        self.canvas.place(x=0, y=0, relwidth=1, relheight=1)
+        self.canvas.bind("<Configure>", self.draw)
+        self.canvas.bind("<ButtonRelease-1>", self.tap)
+        self.wait_for_release()
+
+    def wait_for_release(self):
+        if held_direction():
+            self.canvas.after(60, self.wait_for_release)
+        else:
+            self.ready = True
+            self.draw()
+
+    def draw(self, event=None):
+        canvas = self.canvas
+        width, height = canvas.winfo_width(), canvas.winfo_height()
+        scale = max(1, min(width // 320, height // 240))
+        x, y = (width - 320 * scale) // 2, (height - 240 * scale) // 2
+        canvas.delete("all")
+
+        def label(row, text, small=False, tags=()):
+            font = ("uni 05_53", -8 * scale) if small else ("Extended Acknowledge TT BRK", -13 * scale)
+            canvas.create_text(x + 160 * scale, y + row * scale, text=text,
+                               font=font, fill="white", tags=tags)
+
+        canvas.create_rectangle(x, y + 22 * scale, x + 320 * scale, y + 44 * scale,
+                                fill="#0c3404", outline="")
+        label(33, "RESET ALL SETTINGS TO DEFAULT?")
+        label(68, self.edition)
+        label(88, "Your saves and unlocks are kept.", small=True)
+        if self.compatibility:
+            label(105, "Compatibility Mode is currently on.", small=True)
+        for index, text in enumerate(("NO", "YES")):
+            top = 128 + 32 * index
+            focused = index == self.yes
+            tag = text
+            canvas.create_rectangle(x + 36 * scale, y + top * scale,
+                                    x + 284 * scale, y + (top + 24) * scale,
+                                    fill="#104804" if focused else "#031002",
+                                    outline="#64f050" if focused else "#18480c",
+                                    width=scale, tags=tag)
+            label(top + 12, text, tags=tag)
+        label(205, self.message, small=True)
+        label(220, "A: Select   B: Continue" if self.ready else "Release the D-pad to choose.", small=True)
+
+    def answer(self, yes):
+        if self.ready:
+            self.choose(yes)
+
+    def tap(self, event):
+        tags = self.canvas.gettags("current")
+        if "NO" in tags or "YES" in tags:
+            self.answer("YES" in tags)
+
+    def action(self, action):
+        if not self.ready:
+            return
+        if action in ("up", "down", "left", "right"):
+            self.yes = not self.yes
+            self.beep()
+            self.draw()
+        elif action in ("accept", "finish"):
+            self.answer(self.yes)
+        elif action == "back":
+            self.answer(False)
+
+
 class PlayWindow(HandheldWindow):
     def __init__(self, root, library, single, size=None):
         self.library = library
@@ -36,11 +114,16 @@ class PlayWindow(HandheldWindow):
         del self.button_windows[2:]
         self.direct = os.environ.get("AM2ARM_DISPLAY_PATH") == "direct"
         self.update_edition_labels()
-        self.status.set("Hold D-pad Up at launch to change edition.")
+        self.status.set("At launch: hold Up for editions or Down to reset settings.")
         self.ready = True
         self.previous_choice = remembered_edition(library)
         suggested = self.previous_choice or ("standard" if single else "dual")
         self.focus_edition("standard" if self.direct else suggested)
+        self.reset_requested = os.environ.get("AM2ARM_RESET_PROMPT") == "1"
+        if self.reset_requested:
+            game = resume_game(library, os.environ["AM2ARM_DISPLAY_PATH"])
+            if game is not None:
+                self.show_reset_menu(game)
 
     def update_edition_labels(self):
         for edition, label, button in (("standard", "STANDARD", self.standard),
@@ -159,6 +242,31 @@ class PlayWindow(HandheldWindow):
                                  "Dual Screen is ready for a two-screen setup. Choose Standard to play here.",
                                  self.dismiss_notice)
             return
+        if self.reset_requested:
+            self.show_reset_menu(game)
+            return
+        self.play = True
+        self.close()
+
+    def show_reset_menu(self, game):
+        self.finish_intro()
+        try:
+            compatibility = compatibility_was_on(*settings_directories(game, self.edition, self.library.card))
+        except (OSError, RuntimeError, ValueError, KeyError):
+            compatibility = False
+        self.notice = SettingsResetMenu(self.root, self.edition, compatibility, self.beep,
+                                        lambda yes: self.finish_reset(game, yes))
+
+    def finish_reset(self, game, yes):
+        if yes:
+            try:
+                reset_settings(game, *settings_directories(game, self.edition, self.library.card))
+            except (OSError, RuntimeError, ValueError, KeyError) as error:
+                print("Settings reset failed:", error, flush=True)
+                self.notice.message = "Reset failed. Retry or press B to continue."
+                self.notice.yes = False
+                self.notice.draw()
+                return
         self.play = True
         self.close()
 

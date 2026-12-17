@@ -160,8 +160,11 @@ def current_device():
     frontend = os.environ.get('PLATFORM', '')
     model, cpu = read('/proc/device-tree/model'), read('/proc/cpuinfo')
     menu = os.environ.get('AM2ARM_FRONTEND')
-    if frontend == 'tg5040':
+    if frontend == 'tg5040' or (menu == 'nextui' and not frontend):
         frontend = os.environ.get('DEVICE', '')
+    if menu == 'nextui' and frontend == 'brick' and re.search(r'\btg4040\b', cpu, re.I):
+        # Earlier menu environments may use the common Brick family label.
+        frontend = 'brickpro'
     release = read('/etc/os-release')
     if (menu == 'ports' and model == 'sun50iw9' and 'ID=ubuntu' in release.splitlines()
             and read('/mnt/vendor/oem/board.ini') == 'RG35xx+_P'):

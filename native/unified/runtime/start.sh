@@ -19,7 +19,7 @@ case "$frontend" in
 esac
 mkdir -p "$app/logs" "$app/patcher/input"
 exec >> "$app/logs/compatibility.txt" 2>&1
-printf '\nAM2ARM 1.6.4 | %s | %s | %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$frontend" "$mode"
+printf '\nAM2ARM 1.6.5 | %s | %s | %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$frontend" "$mode"
 if [ -r /proc/device-tree/model ]; then printf 'Board: '; tr '\000' ' ' < /proc/device-tree/model; printf '\n'; fi
 case "$(uname -m)" in aarch64|arm64) ;; *) echo 'This release requires ARM64 Linux.'; exit 1 ;; esac
 export SDCARD_PATH="$card" AM2ARM_FRONTEND="$frontend" AM2ARM_MENU_NAME="$menu"
@@ -30,6 +30,14 @@ libs="$rt/core:$rt/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 if [ "$mode" = patcher ] && [ "${1:-}" = --cli ]; then
     shift
     exec "$loader" --library-path "$libs" "$rt/python/usr/bin/python3.11" "$app/patcher/linux_patcher.py" "$@"
+fi
+# Keep generated files outside the bundled modules. KNULLI mounts the runtime
+# read-only at a different temporary path on each launch.
+unset PYTHONPYCACHEPREFIX
+if [ -w "$app" ] && [ "$mode" = auto ] && [ "${1:-}" != --setup ] &&
+   [ ! -e "$card/AM2ARM-data/disable-startup-cache.txt" ]; then
+    unset PYTHONDONTWRITEBYTECODE
+    export PYTHONPYCACHEPREFIX="$app/state/pycache-1.6.5"
 fi
 exec "$loader" --library-path "$libs" "$rt/python/usr/bin/python3.11" "$rt/route.py" \
     --exec /bin/sh "$rt/session.sh" "$mode" "$@"

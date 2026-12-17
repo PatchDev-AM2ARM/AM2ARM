@@ -21,7 +21,10 @@ from patch_core import PatchError, sha256_file
 REQUIRED = {'edition.json', 'launch.sh', 'runtime/launch.py', 'data/runner', 'data/game.unx'}
 EDITABLE = {'data/game.ini', 'data/options.ini', 'data/modifiers.ini', 'data/gamecontrollerdb.txt'}
 HAPTICS = 'data/libAM2ARMHaptics.so'
-UPGRADE_FROM = {'1.6.4': ('1.6.3', '1.6.2', '1.6.1')}
+UPGRADE_FROM = {
+    '1.6.5': ('1.6.4', '1.6.3', '1.6.2', '1.6.1'),
+    '1.6.4': ('1.6.3', '1.6.2', '1.6.1'),
+}
 
 
 def find_original(app, card, ports):
