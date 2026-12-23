@@ -261,6 +261,9 @@ startup failures include `compatibility.txt` and relevant state logs. Review log
 for personal paths before sharing. Do not attach the original ZIP or a complete
 game package. Reports from stronger devices also help with compatibility.
 
+Dual Screen Edition artwork
+The custom artwork, HUD elements, interface sprites and title graphics commissioned specifically for Dual Screen Edition were made by AbyssalCreature (https://www.artstation.com/abyssalcreature) and are excluded from the repository's MIT license. Please contact PatchDev before incorporating these assets into another project or platform port.
+
 Thanks to Jeod for sharing the LADXHD and AM2R first-launch examples, and to BinaryCounter and the GL4ES contributors for the display libraries used on the Brick. [LADXHD](https://github.com/JeodC/RHH-Ports/tree/main/ports/released/zelda-ladxhd) · [AM2R launch example](https://github.com/JeodC/RHH-Ports/tree/main/ports/released/gamemakerengine/am2r) · [Runtime credits](native/unified/menus/dependencies/README.md)
 
 AM2R and Community Updates retain their original credits. This is a community
